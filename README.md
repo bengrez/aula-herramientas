@@ -100,6 +100,9 @@ título queda fijo bajo la barra.
   (se proyecta en la sala). Los botones «Todo / Para cada estudiante / Para proyectar» ocultan las fichas y los temas que no calzan; sin JS
   no aparecen y se ve todo. Para agregar una herramienta: su ficha dentro del tema que corresponde, con su `data-tipo`, su nombre en la
   línea del índice y su entrada en `datos/herramienta-conceptos.js`.
+- **Textura del fondo** (2026-12-03): papel con grano en toda la página, una capa fija `body::after` (tono de la tinta al 3 % y una tesela de
+  grano de 128 px del dispositivo, `img/textura-claro.png` e `img/textura-oscuro.png`, 9 KB cada una; sólo se descarga la del tema activo).
+  Sin JS, `pointer-events:none`, oculta al imprimir; no cambia el rendimiento al desplazar en el celular.
 - **Anónimo**: el hub y las herramientas no nombran a su autor, al colegio ni a cursos con letra, y no enlazan a otros sitios propios. La
   única URL propia que aparece es la de este repositorio (en los QR y las láminas que dicen a dónde entrar).
 - **Contrato de las fichas** (hay un lector automático que toma el estado de algunas): cada ficha es un `<article class="herr" …>` con `<h3><a href="carpeta/">` y un
