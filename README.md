@@ -100,7 +100,7 @@ título queda fijo bajo la barra.
   (se proyecta en la sala). Los botones «Todo / Para cada estudiante / Para proyectar» ocultan las fichas y los temas que no calzan; sin JS
   no aparecen y se ve todo. Para agregar una herramienta: su ficha dentro del tema que corresponde, con su `data-tipo`, su nombre en la
   línea del índice y su entrada en `datos/herramienta-conceptos.js`.
-- **Etiquetas de asignatura y nivel** (2026-12-03): cada ficha y cada tema del índice llevan dos etiquetas, la asignatura con su color fijo
+- **Etiquetas de asignatura y nivel** (2026-12-03; más chicas y tenues desde la ronda 4, para no competir con la red): cada ficha y cada tema del índice llevan dos etiquetas, la asignatura con su color fijo
   (`.asig .a-qui|a-bio|a-fis|a-tie|a-ciu|a-his|a-cie`: texto, borde y punto; química, biología, física y Tierra son los tonos de la red) y el
   nivel con una escala sobria de papel a tinta (`.nivel .n1` 7.º básico … `.n6` 4.º medio; `.nm`, enseñanza media, borde punteado; Year 8 = `n2`).
   Contraste ≥ 4,5:1 en claro y oscuro, también sobre la textura; el texto dice siempre la asignatura y el nivel. Al agregar una ficha, agregar
