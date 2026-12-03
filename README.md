@@ -89,11 +89,25 @@ se lista separado para no mezclarlo.
 
 ## El hub (`index.html`)
 
-Página de entrada con el lenguaje visual de https://bengrez.github.io (papel y tinta, claro y oscuro, la misma clave `tema` del
-navegador) y una ficha «Para / Entrena» por herramienta. El fondo es una **red de conceptos que crece como una raíz y aprende**, dibujada en un canvas
-(bloque `RED-CONCEPTOS-START … END` del propio `index.html`, sin dependencias ni llamadas externas). Las fuentes del sitio (Bricolage Grotesque, Source Serif 4 e IBM Plex Mono) están en `fuentes/` como WOFF2 con subconjunto latino y su licencia OFL; no se pide nada a Google Fonts:
+Página de entrada en papel y tinta, claro y oscuro (clave `tema` del navegador), con una ficha «Para / Entrena» por herramienta.
+Las secciones siguen una estructura de riel: rótulo y título a la izquierda, fichas a la derecha con una línea fina encima; en el celular el
+título queda fijo bajo la barra.
 
-- **Crece como la raíz de la página principal** (`quimiotaxis.js`, iteración 043): nace arriba, en el margen izquierdo, centrada entre el borde
+- **Por tema** (desde 2026-12-03): un índice (`#temas`) con cada tema, su asignatura y nivel, y los nombres de sus recursos; debajo, una
+  sección por tema (`<section class="seccion tema" data-tema="…">`), con una pregunta que lo resume y sus fichas, primero lo que usa cada
+  estudiante y después lo que se proyecta. Lo que está en inglés va aparte, al final.
+- **Filtro por forma de uso**: cada ficha lleva `data-tipo="est"` (cada estudiante la abre en su celular o computador) o `data-tipo="pro"`
+  (se proyecta en la sala). Los botones «Todo / Para cada estudiante / Para proyectar» ocultan las fichas y los temas que no calzan; sin JS
+  no aparecen y se ve todo. Para agregar una herramienta: su ficha dentro del tema que corresponde, con su `data-tipo`, su nombre en la
+  línea del índice y su entrada en `datos/herramienta-conceptos.js`.
+- **Anónimo**: el hub y las herramientas no nombran a su autor, al colegio ni a cursos con letra, y no enlazan a otros sitios propios. La
+  única URL propia que aparece es la de este repositorio (en los QR y las láminas que dicen a dónde entrar).
+- **Contrato de las fichas** (hay un lector automático que toma el estado de algunas): cada ficha es un `<article class="herr" …>` con `<h3><a href="carpeta/">` y un
+  `<p class="estado …">texto</p>` sin etiquetas dentro; los textos de estado son un vocabulario cerrado («en uso en clases», «recién
+  publicada», «publicada», «versión anterior»…). No cambiarlos sin avisar. El fondo es una **red de conceptos que crece como una raíz y aprende**, dibujada en un canvas
+(bloque `RED-CONCEPTOS-START … END` del propio `index.html`, sin dependencias ni llamadas externas). Las fuentes (Bricolage Grotesque, Source Serif 4 e IBM Plex Mono) están en `fuentes/` como WOFF2 con subconjunto latino y su licencia OFL; no se pide nada a Google Fonts:
+
+- **Crece como una raíz**: nace arriba, en el margen izquierdo, centrada entre el borde
   de la ventana y la columna de texto, y baja por colonización del espacio (atractores, puntas que compiten, gravitropismo en el eje y
   plagiotropismo en las laterales). Cada punta que avanza **descubre un concepto**: el eje es una cadena de prerrequisitos (flecha) y las
   laterales brotan de él como relaciones (punteadas); algunas relaciones cruzadas cierran la red. La raíz vive siempre en el margen, sin velo sobre
@@ -118,7 +132,7 @@ navegador) y una ficha «Para / Entrena» por herramienta. El fondo es una **red
 - Para pruebas: `window.redConceptos` (`estado()`, `avanzar(seg)`, `apuntar(x, y)`, `soltar()`, `costoMs()`, `desglose()`, `rotulos()`, `llenar(luz)`, `pausa(b)`, `enfocar(id)`).
 
 Cada herramienta trae un enlace «← Herramientas de aula» al principio y un pie con él. En `diagnostico-paes/` (PWA con service worker y CSP que no admite estilos
-en línea) el estilo está en `src/styles.css` y se subió `CACHE_VERSION` en `sw.js` para que el modo sin conexión recoja el cambio. Las imágenes de `img/` son copias de las del sitio personal.
+en línea) el estilo está en `src/styles.css` y se subió `CACHE_VERSION` en `sw.js` para que el modo sin conexión recoja el cambio. Las imágenes de `img/` son fragmentos de la interfaz de cada herramienta.
 
 ## Convención
 

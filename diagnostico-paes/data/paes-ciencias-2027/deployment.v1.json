@@ -28,13 +28,13 @@
     "privacidad_breve": "La aplicación no pide nombre, RUN ni correo. Tu código es opaco y las respuestas se guardan primero en este teléfono. El alojamiento web y, al respaldar, el servicio de datos pueden registrar información técnica como la dirección IP."
   },
   "impresion": {
-    "institucion": "Instituto Domingo Eyzaguirre",
-    "unidad": "Unidad Técnico-Pedagógica",
-    "nivel_eje": "IV° B medio · Ciencias",
-    "docente": "Profesor: Benjamín Moreira",
+    "institucion": "Establecimiento: ______________________",
+    "unidad": "Diagnóstico formativo PAES",
+    "nivel_eje": "Enseñanza media · Ciencias",
+    "docente": "Docente: ______________________",
     "caracter": "FORMATIVA — SIN NOTA",
-    "logo_url": "./assets/escudo-ide.svg",
-    "logo_alt": "Escudo del Instituto Domingo Eyzaguirre"
+    "logo_url": "./assets/icon.svg",
+    "logo_alt": ""
   },
   "enrolamiento": {
     "alfabeto": "23456789ABCDEFGHJKMNPQRSTUVWXYZ",

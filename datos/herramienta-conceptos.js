@@ -90,6 +90,36 @@ window.HERRAMIENTA_CONCEPTOS = {
   },
 
   /* Energy (Year 8 Physical Sciences). Ficha: «tipos de energía, transformaciones, conservación, eficiencia». */
+  /* Repaso de cambios químicos. Ficha: «cambio físico (espacio entre moléculas) y químico (los átomos se reorganizan), hielo, agua y vapor, conservación de la masa, choques y rapidez». */
+  cqr: {
+    nombre: 'Repaso de cambios químicos (presentación)',
+    conceptos: ['cfq', 'rea', 'mat', 'cons', 'cin']
+  },
+
+  /* Difusión y osmosis. Ficha: «permeabilidad de la membrana, difusión, osmosis, la célula en agua pura y salada, conducción del calor». */
+  dos: {
+    nombre: 'Difusión y osmosis (presentación)',
+    conceptos: ['cel', 'agu', 'cin', 'tem']
+  },
+
+  /* El Caso del Silicio. Ficha: «por qué la vida usa C, H, O y N: posición en la tabla, radio y electronegatividad, armar moléculas». */
+  bcs: {
+    nombre: 'El Caso del Silicio (presentación)',
+    conceptos: ['bio', 'tab', 'rad', 'neg', 'enl']
+  },
+
+  /* Repaso de bioelementos (versión anterior). Ficha: «los 4 bioelementos, de la tabla periódica a los enlaces, C contra Si, dibujar moléculas». */
+  bqr: {
+    nombre: 'Repaso de bioelementos (presentación)',
+    conceptos: ['bio', 'tab', 'enl']
+  },
+
+  /* ¿Cuánto mar necesita una orca? Ficha: «la regla del 10 %, pirámides de energía, número y biomasa, depredadores tope». */
+  pt: {
+    nombre: '¿Cuánto mar necesita una orca? (presentación)',
+    conceptos: ['tro', 'ene', 'mod']
+  },
+
   en: {
     nombre: 'Energy: types, transformations and efficiency',
     conceptos: ['ene', 'mov', 'tem']

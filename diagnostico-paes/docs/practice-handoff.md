@@ -73,7 +73,7 @@ alternativa seleccionada; el escenario adicional lo verifica. La práctica muest
 de M» y «Tu tanda de práctica» en su indicador de avance. Caché offline: `2026-09-07.8-home`.
 
 Portada inspeccionada visualmente en escritorio y móvil emulado; `git diff --check` sin errores.
-El cierre y los pendientes quedan en el handoff **044** del proyecto documental `IDE/docencia_2026`.
+El cierre y los pendientes quedan en el handoff **044** del proyecto documental de docencia (bóveda privada).
 Lint del proyecto documental: 6 OK, 1 advertencia preexistente por `COMO-PUBLICAR.md`, 0 fallos.
 Las capturas siguen en `output/playwright/`; estas pruebas no equivalen a validación en teléfono físico.
 
@@ -161,7 +161,7 @@ reanudación. Una copia cacheada no se puede revocar instantáneamente en un dis
   `docs/practice-review.md`, `docs/visual-pilot.md`, este archivo.
 
 Fuera de la app, en el vault: ADR-0008, addendum del handoff 041 y fila de `SESSION_LOG.md` de
-`IDE/docencia_2026`. No se trasladó información privada de estudiantes al repositorio público.
+la bóveda privada de docencia. No se trasladó información privada de estudiantes al repositorio público.
 
 
 ## Continuación 2026-09-08 — experiencia del estudiante (portada, feedback en el lugar, avance vivo)
@@ -212,7 +212,7 @@ Verificación local del 2026-09-08: `npm test` 111/111; `npm run validate` 125 c
 NO-GO 2/12 (esperado). Sin commits, sin publicación, sin Supabase, sin datos reales.
 
 Decisiones de diseño registradas (panel de tres propuestas y dos jueces, ver handoff 045 de
-`IDE/docencia_2026`): confirmación explícita «Comprobar» en vez de responder al tocar (respuesta
+la bóveda privada de docencia): confirmación explícita «Comprobar» en vez de responder al tocar (respuesta
 irreversible y alternativas largas); sin cascarón persistente (cada pregunta se monta desde el
 perfil, el feedback se parchea en el lugar); sin hileras de puntos coloreados por unidad (leídas
 en conjunto funcionan como semáforo de dominio, contrario a ADR-0008); figura conserva el

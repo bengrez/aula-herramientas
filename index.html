@@ -12,9 +12,9 @@
 <link rel="preload" href="fuentes/bricolage-600.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-/* Mismo lenguaje que bengrez.github.io: papel cálido y tinta casi negra, acento burdeos (coral en oscuro), Bricolage para los títulos,
-   Source Serif para el texto, IBM Plex Mono para las notas. Las fuentes son las del sitio, guardadas aquí (fuentes/*.woff2, subconjunto latino,
-   licencia OFL en esa carpeta): la página no hace ninguna llamada externa. Los respaldos ajustados de ancho son los mismos que usa el sitio. */
+/* Lenguaje visual: papel cálido y tinta casi negra, acento burdeos (coral en oscuro), Bricolage para los títulos,
+   Source Serif para el texto, IBM Plex Mono para las notas. Las fuentes están guardadas aquí (fuentes/*.woff2, subconjunto latino,
+   licencia OFL en esa carpeta): la página no hace ninguna llamada externa. Los respaldos están ajustados al ancho de cada fuente. */
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/bricolage-400.woff2) format("woff2")}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/bricolage-500.woff2) format("woff2")}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:600 700;font-display:swap;src:url(fuentes/bricolage-600.woff2) format("woff2")}
@@ -26,8 +26,8 @@
 @font-face{font-family:"Bricolage Respaldo";src:local("Arial"),local("Liberation Sans"),local("Helvetica Neue"),local("Helvetica");size-adjust:95%}
 @font-face{font-family:"Source Serif Respaldo";src:local("Georgia"),local("Liberation Serif"),local("Times New Roman");size-adjust:100.7%}
 :root{
-  --bg:#FAF9F6; --surface:#F0EEE8; --ink:#1B1A17; --muted:#4A4844; --rule:#DAD7CF; --rule-strong:#B5B1A6;
-  --accent:#900008; --accent-ink:#7A0007; --velo:rgba(250,249,246,.8);
+  --bg:#FAF9F6; --surface:#F0EEE8; --ink:#1B1A17; --muted:#5B5955; --rule:#DAD7CF; --rule-strong:#B5B1A6;
+  --accent:#900008; --accent-ink:#7A0007; --velo:rgba(250,249,246,.8); --e-uso:#3F7A55; --e-dev:#77746D;
   --tq:#7B323C; --tb:#366349; --tf:#39577F; --tt:#6B5A2A;   /* tonos de las disciplinas: el acento girado en el círculo de color (química = el mismo burdeos, más suave; biología, verde; física, azul), con la misma luminosidad */
   --display:"Bricolage Grotesque","Bricolage Respaldo",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
   --body:"Source Serif 4","Source Serif Respaldo",Georgia,"Times New Roman",serif;
@@ -38,13 +38,13 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#C4C0B8; --rule:#2C2926; --rule-strong:#45413C;
-    --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
+    --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
+    --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#C4C0B8; --rule:#2C2926; --rule-strong:#45413C;
-  --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
+  --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
+  --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--bar) + 1rem);overflow-anchor:none}
@@ -63,10 +63,13 @@ img{max-width:100%;height:auto}
 
 /* ---- barra ---- */
 .barra{position:sticky;top:0;z-index:10}
-.barra-in{background:var(--bg);background-clip:content-box;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:1.25rem;min-height:var(--bar);font-family:var(--display);font-size:.95rem}
+.barra-in{background:var(--bg);background-clip:content-box;display:flex;align-items:center;gap:1.25rem;min-height:var(--bar);font-family:var(--display);font-size:.95rem}
 .marca{font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto;padding-block:.6rem}
 .nw{white-space:nowrap}
 .marca:hover{text-decoration:underline;text-decoration-thickness:1px}
+.indice{display:flex;gap:1.15rem}
+.indice a{color:var(--ink);text-decoration:none;padding-block:.75rem;white-space:nowrap}
+.indice a:hover{text-decoration:underline;text-decoration-thickness:1px}
 .barra-in button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:.75rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 .barra-in button:hover{text-decoration-thickness:2px}
 .barra-in .tema{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;margin-right:-.6rem;padding:0;text-decoration:none}
@@ -78,21 +81,57 @@ button[hidden]{display:none}
 /* ---- portada ---- */
 .hero{padding-block:clamp(2.25rem,6vw,4.5rem) clamp(1.5rem,4vw,2.5rem)}
 .kicker,.lugar{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.lugar{margin:0}
 h1{font-size:clamp(2.5rem,5.4vw + 1rem,5.2rem);line-height:.98;letter-spacing:-.035em;max-width:11em;margin-top:.9rem}
 .lede{font-size:clamp(1.12rem,.5vw + 1rem,1.32rem);line-height:1.5;max-width:35em;margin-top:clamp(1.25rem,3vw,2rem)}
 .red-nota{font-family:var(--mono);font-size:.78rem;line-height:1.6;color:var(--muted);max-width:44rem;margin-top:clamp(1.25rem,3vw,2rem)}
 
-/* ---- secciones ---- */
-.seccion{border-top:1px solid var(--rule-strong);padding-block:clamp(2rem,5vw,3.5rem)}
-.seccion h2{font-size:clamp(1.5rem,1.2vw + 1.15rem,2rem);margin-block:.45rem .6rem}
-.seccion>.pagina>.intro{max-width:38em}
+/* ---- secciones: la misma estructura que la página principal (riel con rótulo y título a la izquierda, texto a la derecha con una línea fina encima;
+   en el celular el título queda fijo bajo la barra) ---- */
+.seccion{padding-block:clamp(2.25rem,5.5vw,4rem)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem 0}
+.riel h2{font-size:clamp(1.5rem,1.2vw + 1.15rem,2rem);margin-block:.45rem .9rem}
+.riel .donde{font-family:var(--display);font-size:.92rem;color:var(--muted);margin-top:.6rem}
+.problema{font-family:var(--display);font-size:clamp(1.2rem,.9vw + 1rem,1.6rem);font-weight:500;line-height:1.25;letter-spacing:-.01em;max-width:28em;text-wrap:balance}
+.intro{max-width:38em}
+@media (min-width:960px){
+  .dos{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(2rem,4vw,3.5rem)}
+  .dos>div:not(.riel){border-top:1px solid var(--rule-strong);padding-top:1.15rem}
+  .riel{position:sticky;top:calc(var(--bar) + 1.5rem);align-self:start}
+}
+@media (max-width:959px){
+  .seccion{padding-top:0}
+  .seccion::before{content:"";display:block;height:1px;background:var(--rule-strong);margin-left:max(var(--gutter),calc(var(--riel) - max(0px,calc((100% - var(--page))*var(--sesgo)))));margin-right:var(--gutter)}
+  .riel{display:contents}
+  .riel-top{position:sticky;top:var(--bar);z-index:5;background:var(--bg);margin-right:calc(-1*var(--gutter));padding:.6rem var(--gutter) .65rem 0}
+  .riel-top .kicker{display:none}
+  .riel h2{font-size:1.05rem;line-height:1.25;margin:0;letter-spacing:-.01em}
+  .riel .donde{margin-top:0}
+}
 .estado{font-family:var(--mono);font-size:.8rem;line-height:1.4;color:var(--ink);display:block;margin-top:.45rem}
 .estado::before{content:"";display:inline-block;width:.66em;height:.66em;margin-right:.5em;border-radius:50%;border:1.5px solid var(--accent)}
-.e-uso::before{background:var(--accent)}
+.e-uso::before{background:var(--e-uso);border-color:var(--e-uso)}
 .e-nuevo::before{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
 
+/* ---- índice por tema y filtro por forma de uso ---- */
+.filtro{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem;font-family:var(--display);font-size:.95rem}
+.filtro[hidden]{display:none}
+.filtro button{font:inherit;min-height:44px;padding:.55rem 1rem;border:1px solid var(--rule-strong);border-radius:2px;background:none;color:var(--ink);cursor:pointer;line-height:1.2}
+.filtro button:hover{border-color:var(--ink)}
+.filtro button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filtro-nota{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:.6rem;min-height:1.2em}
+.temas{margin-top:1rem}
+.temas li{border-top:1px solid var(--rule)}
+.temas li:last-child{border-bottom:1px solid var(--rule)}
+.temas li[hidden],.tema[hidden],.herr[hidden]{display:none}
+.temas a{display:grid;gap:.15rem;padding-block:.85rem;color:inherit;text-decoration:none;min-height:44px}
+.temas .tit{font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,.6vw + 1rem,1.3rem);line-height:1.2;letter-spacing:-.01em}
+.temas .que{font-size:.92rem;line-height:1.45;color:var(--muted)}
+.temas a:hover .tit,.temas a:focus-visible .tit{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:var(--accent)}
+.tema .problema + .herr{margin-top:1rem}
+
 /* ---- herramientas: el patrón «Para / Entrena» del sitio ---- */
-.herr{position:relative;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem clamp(1.25rem,3vw,2rem);margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.herr{position:relative;display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:1rem clamp(1.25rem,3vw,2rem);margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
 .herr-medio{align-self:start}
 .herr img,.tipo{display:block;width:100%;border:1px solid var(--rule)}
 .tipo{aspect-ratio:3/2;background:var(--surface);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;padding:.75rem;text-align:center}
@@ -116,7 +155,7 @@ details.mas summary{cursor:pointer;font-family:var(--display);padding-block:.5re
 .redlista ul{columns:18rem;column-gap:1.5rem;font-size:.92rem;line-height:1.5}
 .redlista li{break-inside:avoid;margin-bottom:.2rem}
 
-footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-family:var(--mono);font-size:.78rem;line-height:1.6;color:var(--muted)}
+footer{border-top:1px solid var(--rule-strong);padding-block:1.5rem 2.5rem;font-family:var(--mono);font-size:.78rem;line-height:1.6;color:var(--muted)}
 
 @media (max-width:639px){
   :root{--gutter:1.3rem}
@@ -132,7 +171,8 @@ footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-family:
 
 <header class="barra">
   <div class="pagina barra-in">
-    <a class="marca" href="https://bengrez.github.io/">← Benjamín <span class="nw">Moreira-Grez</span></a>
+    <a class="marca" href="#contenido">Herramientas de aula</a>
+    <nav class="indice" aria-label="Secciones de la página"><a href="#temas">Temas</a></nav>
     <button type="button" id="pausa" hidden aria-pressed="false" aria-label="Pausar fondo"><span class="v">Pausar</span><span class="x"> fondo</span></button>
     <button type="button" class="tema" id="tema" hidden><i aria-hidden="true"></i></button>
   </div>
@@ -141,429 +181,521 @@ footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-family:
 <main id="contenido">
 
 <div class="hero pagina">
-  <p class="kicker">Santiago, Chile</p>
+  <p class="lugar">Ciencias, de 7.º básico a 4.º medio</p>
   <h1>Herramientas de aula</h1>
   <p class="lede">Herramientas web para explorar, practicar y recoger evidencia formativa en clases de ciencias. Se abren en el navegador, sin instalar nada, y están pensadas para el celular. Cada ficha dice qué guarda y dónde.</p>
   <p class="red-nota">El fondo es una red de conceptos de ciencias. Crece por el costado y se desvanece lo que no se repasa. Al pasar el cursor o el dedo por una herramienta, se iluminan sus conceptos.</p>
 </div>
 
-<section class="seccion" aria-labelledby="h-aula">
-  <div class="pagina">
-    <h2 id="h-aula">Para la sala de clases</h2>
-    <p class="intro">Once herramientas y presentaciones, de séptimo básico a cuarto medio. Ninguna pide cuenta ni correo.</p>
-
-    <article class="herr" data-herr="tp">
-      <div class="herr-medio"><img src="img/tabla-periodica.webp" width="1200" height="1000" alt="" loading="lazy" decoding="async"></div>
-      <div>
-        <h3><a href="tabla-periodica-reactiva/">Tabla periódica reactiva</a></h3>
-        <p class="sub">Imán y Escudo</p>
-        <p class="estado e-uso">en uso en clases</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Química, 8.º básico (CN08 OA14), guía N.º 3.</dd>
-          <dt>Entrena</dt>
-          <dd>Tendencias periódicas por posición, sin memorizar valores: radio atómico, energía de ionización, electronegatividad y tipo de enlace.</dd>
-          <dt>Modos</dt>
-          <dd>Comparación guiada, práctica con pistas graduales y modo docente para proyectar los casos de la guía.</dd>
-          <dt>Datos</dt>
-          <dd>Trabaja sólo en el navegador.</dd>
-        </dl>
+<section class="seccion fuera" id="temas" aria-labelledby="h-temas">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Índice</p><h2 id="h-temas">Por tema</h2></div>
+    </header>
+    <div>
+      <p class="problema">Los recursos están agrupados por tema, de séptimo básico a cuarto medio.</p>
+      <div class="filtro" id="filtro" role="group" aria-label="Mostrar según cómo se usa" hidden>
+        <button type="button" data-f="todo" aria-pressed="true">Todo</button>
+        <button type="button" data-f="est" aria-pressed="false">Para cada estudiante</button>
+        <button type="button" data-f="pro" aria-pressed="false">Para proyectar</button>
       </div>
-    </article>
-
-    <article class="herr" data-herr="ad">
-      <div class="herr-medio"><img src="img/autodiagnostico.webp" width="1400" height="386" alt="" loading="lazy" decoding="async"></div>
-      <div>
-        <h3><a href="autodiagnostico-bienestar-salud/">Autodiagnóstico de Bienestar y Salud</a></h3>
-        <p class="estado e-uso">en uso en clases</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Ciencias para la Ciudadanía, tercero medio, unidad 4.</dd>
-          <dt>Entrena</dt>
-          <dd>Factores biológicos, ambientales y sociales de la salud (alimentación, estrés y sueño, consumo, actividad física, entorno); elegir uno para investigar en grupo.</dd>
-          <dt>Resultado</dt>
-          <dd>Veinticuatro preguntas en seis bloques, semáforo por bloque y global. Guía para reflexionar, no diagnóstico.</dd>
-          <dt>Datos</dt>
-          <dd>Cálculo en el dispositivo; no guarda ni envía respuestas.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="va">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>1 − 1/R₀</b><span>umbral de inmunidad de rebaño</span></div></div>
-      <div>
-        <h3><a href="vacunas-rebano/">Vacunas e inmunidad de rebaño</a></h3>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Ciencias para la Ciudadanía, cuarto medio, Bienestar y Salud.</dd>
-          <dt>Entrena</dt>
-          <dd>Por qué la protección de un grupo cuida también a quien no se vacunó: el umbral 1 − 1/R₀, un simulador de dos casos (cobertura alta y baja) y la lectura de datos reales de COVID-19 entre 2020 y 2022.</dd>
-          <dt>Formato</dt>
-          <dd>Página de lectura vertical, pensada para el celular.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="cm">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 países</b><span>exceso de muertes y vacunación, mes a mes</span></div></div>
-      <div>
-        <h3><a href="covid-mapa/">Mapa de la pandemia</a></h3>
-        <p class="sub">Compara dos países</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Ciencias para la Ciudadanía, cuarto medio, Bienestar y Salud. Se trabaja en grupo, un par de países por hoja.</dd>
-          <dt>Entrena</dt>
-          <dd>Leer datos reales de COVID-19 de 2020 a 2022 (exceso de mortalidad y vacunación completa) y sacar una conclusión con sus límites: predecir, mirar meses clave, contrastar, buscar causas alternativas y distinguir correlación de causa.</dd>
-          <dt>Formato</dt>
-          <dd>Mapa animado con deslizador de meses. Pensado para el computador (mouse y teclado) y también para el celular; hay una copia sin conexión.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada. Los datos vienen de Our World in Data (CC BY 4.0).</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="cp">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>16 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="clase-covid-presentacion/">Dos países frente al COVID-19</a></h3>
-        <p class="sub">Presentación de la clase</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Ciencias para la Ciudadanía, cuarto medio. Acompaña la clase de 90 minutos y se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>R₀, inmunidad de rebaño y umbral con animaciones; exceso del mes y acumulado; los supuestos del modelo, que se revelan de a uno; y las etapas de la clase con su reloj.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 que se ajustan a la pantalla. Flechas, espacio o clic para avanzar; tecla F para pantalla completa e índice con la tecla I.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="sustancias-sinapsis-presentacion/">Sustancias y sinapsis</a></h3>
-        <p class="sub">Presentación de la sesión 1</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Ciencias para la Ciudadanía, tercero medio (Bienestar y Salud). Abre la secuencia de tres sesiones sobre sustancias y sistema nervioso; se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>La sinapsis química paso a paso, las cuatro formas en que una sustancia la altera (imitar, bloquear, impedir la recaptación, potenciar el GABA), el sistema de recompensa, el cerebro adolescente y la tolerancia.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 que se ajustan a la pantalla. Flechas, espacio, clic o deslizar para avanzar; tecla F para pantalla completa e índice con la tecla I.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="cqr">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 láminas</b><span>repaso para la prueba, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="cambios-quimicos-repaso-presentacion/">Repaso de cambios químicos</a></h3>
-        <p class="sub">Presentación de la clase de repaso</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Química, 7.º básico. Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>Cambio físico (cambia el espacio entre moléculas) y químico (los átomos se reorganizan) con legos, una simulación de hielo, agua y vapor, evidencias, conservación de la masa, choques y los 4 factores de la rapidez, y un ensayo de prueba.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 con revelado por pasos. Dos láminas para copiar al cuaderno con un temporizador de 4, 5 o 6,7 minutos. N muestra las notas del presentador.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="dos">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>15 láminas</b><span>cuatro simuladores, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="difusion-osmosis-presentacion/">Difusión y osmosis</a></h3>
-        <p class="sub">Presentación con simuladores de membrana</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Biología, 8.º básico. Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>Permeabilidad de la membrana (impermeable, semipermeable y permeable), puertas para la glucosa, difusión, osmosis, la célula en agua pura y en agua salada, por qué se marchita una planta y la flecha del tiempo (video normal y en reversa, conducción del calor).</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 con revelado por pasos y tres simuladores que se manejan en la lámina. Dos láminas para copiar al cuaderno con temporizador. N muestra las notas del presentador.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="bcs">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>repaso para la prueba, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="bioelementos-caso-silicio/">El Caso del Silicio</a></h3>
-        <p class="sub">Repaso de bioelementos con un caso por resolver</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Química, 8.º básico. Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>Por qué la vida usa C, H, O y N: posición en la tabla, Imán y Escudo, radio y electronegatividad, comparación con Si, Na y gases nobles, armar moléculas y la explicación fundada para la pregunta de desarrollo.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 con revelado por pasos. Tres láminas para copiar al cuaderno con un temporizador de 4, 5 o 6,7 minutos. N muestra las notas del presentador.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="bqr">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 láminas</b><span>repaso para la prueba, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="bioelementos-repaso-presentacion/">Repaso de bioelementos</a></h3>
-        <p class="sub">Presentación de la clase de repaso</p>
-        <p class="estado">versión anterior</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Química, 8.º básico. Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>Los 4 bioelementos, de la tabla periódica a los enlaces, Imán y Escudo (C contra Si), por qué no sirven el silicio, el sodio ni los gases nobles, dibujar moléculas y un ensayo de prueba.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 con revelado por pasos. Tres láminas para copiar al cuaderno con un temporizador de 4, 5 o 6,7 minutos. N muestra las notas del presentador.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="bq">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="bioelementos-presentacion/">Bioelementos</a></h3>
-        <p class="sub">Presentación de la clase</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Química, 8.º básico. Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>Los elementos que forman a los seres vivos (C, H, O, N, P, S) y las biomoléculas que construyen.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 que se ajustan a la pantalla, con revelado por pasos y relojes. Flechas, espacio o clic para avanzar; N muestra las notas del presentador y P las abre en otra ventana.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="cq">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="cambios-quimicos-presentacion/">Cambios físicos y químicos</a></h3>
-        <p class="sub">Presentación de la clase</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Química, 7.º básico (CN07 OA15). Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>Distinguir un cambio físico de uno químico con evidencias, reactivos y productos, átomos que se reordenan y argumentar con afirmación, evidencia y razonamiento.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 que se ajustan a la pantalla, con revelado por pasos y relojes. Flechas, espacio o clic para avanzar; N muestra las notas del presentador y P las abre en otra ventana.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="co">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="celula-organelos-presentacion/">Una ciudad microscópica</a></h3>
-        <p class="sub">La célula y sus organelos</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Biología, 8.º básico. Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>Procarionte y eucarionte, célula animal y vegetal, los organelos principales con la analogía de la ciudad, y la relación entre estructura y función.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 que se ajustan a la pantalla, con revelado por pasos y relojes. Flechas, espacio o clic para avanzar; N muestra las notas del presentador y P las abre en otra ventana.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="cv">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>Celular</b><span>una escena, cuatro lentes</span></div></div>
-      <div>
-        <h3><a href="cerro-vivo/">El cerro vivo</a></h3>
-        <p class="sub">Simulación de ecología · recurso para resolver la guía</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Biología, primero medio (ecología). Cada estudiante la usa en su celular, de forma individual.</dd>
-          <dt>Entrena</dt>
-          <dd>Reconocer niveles de organización y factores bióticos y abióticos, clasificar interacciones con sus signos, predecir qué le pasa a una población de degús (sequía, más zorros, se corta el matorral), armar la trama y usar la regla del 10 % en pirámides de energía, número y biomasa.</dd>
-          <dt>Formato</dt>
-          <dd>Una escena dibujada de un cerro de la zona central con cuatro lentes: Niveles, Interacciones, Población y Energía (trama, cadena, tres pirámides y terreno). Primero se responde en papel y después se comprueba.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="pt">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>un simulador, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="piramides-troficas-presentacion/">¿Cuánto mar necesita una orca?</a></h3>
-        <p class="sub">Pirámides tróficas</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Biología, primero medio (ecología). Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>La regla del 10 %, pirámides de energía, número y biomasa (normales e invertidas), por qué hay pocos depredadores tope y dónde comemos en la pirámide.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 con revelado por pasos, relojes y un simulador de la pirámide de energía. N muestra las notas del presentador.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="tt">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
-      <div>
-        <h3><a href="tramas-troficas-presentacion/">¿Quién se come a quién?</a></h3>
-        <p class="sub">Cadenas y tramas tróficas</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Biología, primero medio (ecología). Se proyecta en la sala.</dd>
-          <dt>Entrena</dt>
-          <dd>Productores, consumidores y descomponedores, niveles tróficos, el sentido de las flechas, la pérdida de energía por eslabón y cómo un cambio se propaga por una trama, con ejemplos de Chile.</dd>
-          <dt>Formato</dt>
-          <dd>Láminas de 16:9 que se ajustan a la pantalla, con revelado por pasos y relojes. Flechas, espacio o clic para avanzar; N muestra las notas del presentador y P las abre en otra ventana.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="paes">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>Atlas</b><span>mapa de aprendizaje, sin nota</span></div></div>
-      <div>
-        <h3><a href="diagnostico-paes/">Atlas, diagnóstico PAES Ciencias</a></h3>
-        <p class="estado e-nuevo">demostración técnica · aún no se aplica a estudiantes</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Enseñanza media, preparación de la PAES de Ciencias.</dd>
-          <dt>Entrena</dt>
-          <dd>Habilidades científicas del marco PAES. Una sesión breve que termina en un mapa cualitativo de lo que ya se domina y de lo que falta, y una práctica de Biología por unidad (banco en revisión docente).</dd>
-          <dt>Datos</dt>
-          <dd>Sin nombres ni nota. El avance queda en el dispositivo y funciona sin conexión.</dd>
-        </dl>
-      </div>
-    </article>
+      <p class="filtro-nota" id="filtro-nota" aria-live="polite"></p>
+      <ul class="lista temas">
+        <li data-tema="cambios"><a href="#t-cambios"><span class="kicker">Química, 7.º básico</span><span class="tit">Cambios físicos y químicos</span><span class="que">Cambios físicos y químicos, Repaso de cambios químicos</span></a></li>
+        <li data-tema="tabla"><a href="#t-tabla"><span class="kicker">Química, 8.º básico</span><span class="tit">Tabla periódica y bioelementos</span><span class="que">Tabla periódica reactiva, Bioelementos, El Caso del Silicio, Repaso de bioelementos</span></a></li>
+        <li data-tema="celula"><a href="#t-celula"><span class="kicker">Biología, 8.º básico</span><span class="tit">La célula</span><span class="que">Una ciudad microscópica, Difusión y osmosis</span></a></li>
+        <li data-tema="ecosistemas"><a href="#t-ecosistemas"><span class="kicker">Biología, 1.º medio</span><span class="tit">Ecosistemas y energía</span><span class="que">El cerro vivo, ¿Quién se come a quién?, ¿Cuánto mar necesita una orca?</span></a></li>
+        <li data-tema="salud"><a href="#t-salud"><span class="kicker">Ciencias para la Ciudadanía, 3.º medio</span><span class="tit">Salud y bienestar</span><span class="que">Autodiagnóstico de Bienestar y Salud, Sustancias y sinapsis</span></a></li>
+        <li data-tema="pandemia"><a href="#t-pandemia"><span class="kicker">Ciencias para la Ciudadanía, 4.º medio</span><span class="tit">Pandemia y vacunas</span><span class="que">Vacunas e inmunidad de rebaño, Mapa de la pandemia, Dos países frente al COVID-19</span></a></li>
+        <li data-tema="paes"><a href="#t-paes"><span class="kicker">Ciencias, enseñanza media</span><span class="tit">Preparación PAES</span><span class="que">Atlas, diagnóstico PAES Ciencias</span></a></li>
+        <li data-tema="ingles"><a href="#t-ingles"><span class="kicker">Aparte, en inglés</span><span class="tit">Year 8 Science y History</span><span class="que">Energy: types, transformations and efficiency, Atoms and the periodic table, The rock cycle, The Black Death: a historian’s skills lab</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="seccion" aria-labelledby="h-aparte">
-  <div class="pagina">
-    <h2 id="h-aparte">Aparte: material en inglés</h2>
-    <p class="intro">Material en inglés, alineado al currículo australiano (Year 8). No forma parte del trabajo de aula; se lista aparte para no mezclarlo.</p>
-
-    <article class="herr" data-herr="en">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>15 slides</b><span>lesson + test-style checkpoint</span></div></div>
-      <div>
-        <h3><a href="energy-lesson/">Energy: types, transformations and efficiency</a></h3>
-        <p class="sub">Year 8 Science (Physical Sciences)</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Year 8, Physical Sciences. En inglés australiano; se recorre junto a un adulto.</dd>
-          <dt>Entrena</dt>
-          <dd>Tipos de energía, cadenas de transformación, conservación de la energía, eficiencia con su fórmula y diagramas de Sankey a escala.</dd>
-          <dt>Formato</dt>
-          <dd>Una página de diapositivas que se recorre con flechas o espacio; actividades interactivas y notas para el adulto en español (tecla N).</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="ch">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>118</b><span>elements, four colour modes</span></div></div>
-      <div>
-        <h3><a href="chemistry-study/">Atoms and the periodic table</a></h3>
-        <p class="sub">Year 8 Science (Chemical Sciences)</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Year 8, Chemical Sciences. En inglés australiano; página de estudio.</dd>
-          <dt>Entrena</dt>
-          <dd>Estructura del átomo con un constructor interactivo, la tabla periódica completa, tendencias periódicas y metales, metaloides y no metales; extensión opcional a enlace químico.</dd>
-          <dt>Formato</dt>
-          <dd>Una página de estudio para recorrer a su ritmo.</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="rc">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>10 slides</b><span>lesson + rock detective</span></div></div>
-      <div>
-        <h3><a href="rock-cycle/">The rock cycle</a></h3>
-        <p class="sub">Year 8 Science (Earth and Space Sciences)</p>
-        <p class="estado e-nuevo">recién publicada</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Year 8, Earth and Space Sciences. En inglés australiano; se recorre junto a un adulto.</dd>
-          <dt>Entrena</dt>
-          <dd>Rocas ígneas, sedimentarias y metamórficas, los procesos que las conectan, sus escalas de tiempo y cómo su formación explica sus propiedades y usos.</dd>
-          <dt>Formato</dt>
-          <dd>Una página de diapositivas que se recorre con flechas o espacio; actividades interactivas y notas para el adulto en español (tecla N).</dd>
-          <dt>Datos</dt>
-          <dd>No guarda ni envía nada.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="herr" data-herr="bd">
-      <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>1347–1353</b><span>four sources, ten questions</span></div></div>
-      <div>
-        <h3><a href="black-death-skills-lab/">The Black Death: a historian’s skills lab</a></h3>
-        <p class="sub">Year 8 HASS (History)</p>
-        <dl class="campos">
-          <dt>Para</dt>
-          <dd>Year 8, History. En inglés australiano; se completa junto a un adulto.</dd>
-          <dt>Entrena</dt>
-          <dd>Analizar fuentes («¿puedo confiar en esta fuente?»), encadenar causa y consecuencia y argumentar a partir de la evidencia, con cuatro fuentes y diez preguntas.</dd>
-          <dt>Datos</dt>
-          <dd>Las respuestas escritas se guardan sólo en el navegador; no se envía nada.</dd>
-        </dl>
-      </div>
-    </article>
+<section class="seccion tema" id="t-cambios" data-tema="cambios" aria-labelledby="h-cambios">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Química</p><h2 id="h-cambios">Cambios físicos y químicos</h2></div>
+      <p class="riel-meta donde">7.º básico</p>
+    </header>
+    <div>
+      <p class="problema">¿Cuándo una sustancia se transforma en otra y cuándo sólo cambia de forma?</p>
+      <article class="herr" data-tipo="pro" data-herr="cq">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="cambios-quimicos-presentacion/">Cambios físicos y químicos</a></h3>
+          <p class="sub">Presentación de la clase</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Química, 7.º básico (CN07 OA15). Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>Distinguir un cambio físico de uno químico con evidencias, reactivos y productos, átomos que se reordenan y argumentar con afirmación, evidencia y razonamiento.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 que se ajustan a la pantalla, con revelado por pasos y relojes. Flechas, espacio o clic para avanzar; N muestra las notas del presentador y P las abre en otra ventana.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro" data-herr="cqr">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 láminas</b><span>repaso para la prueba, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="cambios-quimicos-repaso-presentacion/">Repaso de cambios químicos</a></h3>
+          <p class="sub">Presentación de la clase de repaso</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Química, 7.º básico. Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>Cambio físico (cambia el espacio entre moléculas) y químico (los átomos se reorganizan) con legos, una simulación de hielo, agua y vapor, evidencias, conservación de la masa, choques y los 4 factores de la rapidez, y un ensayo de prueba.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 con revelado por pasos. Dos láminas para copiar al cuaderno con un temporizador de 4, 5 o 6,7 minutos. N muestra las notas del presentador.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="seccion" aria-labelledby="h-red">
-  <div class="pagina">
-    <h2 id="h-red">La red de fondo</h2>
+<section class="seccion tema" id="t-tabla" data-tema="tabla" aria-labelledby="h-tabla">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Química</p><h2 id="h-tabla">Tabla periódica y bioelementos</h2></div>
+      <p class="riel-meta donde">8.º básico</p>
+    </header>
+    <div>
+      <p class="problema">¿Qué dice la posición de un elemento en la tabla, y por qué la vida eligió el carbono?</p>
+      <article class="herr" data-tipo="est" data-herr="tp">
+        <div class="herr-medio"><img src="img/tabla-periodica.webp" width="1200" height="1000" alt="" loading="lazy" decoding="async"></div>
+        <div>
+          <h3><a href="tabla-periodica-reactiva/">Tabla periódica reactiva</a></h3>
+          <p class="sub">Imán y Escudo</p>
+          <p class="estado e-uso">en uso en clases</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Química, 8.º básico (CN08 OA14), guía N.º 3.</dd>
+            <dt>Entrena</dt>
+            <dd>Tendencias periódicas por posición, sin memorizar valores: radio atómico, energía de ionización, electronegatividad y tipo de enlace.</dd>
+            <dt>Modos</dt>
+            <dd>Comparación guiada, práctica con pistas graduales y modo docente para proyectar los casos de la guía.</dd>
+            <dt>Datos</dt>
+            <dd>Trabaja sólo en el navegador.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro" data-herr="bq">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="bioelementos-presentacion/">Bioelementos</a></h3>
+          <p class="sub">Presentación de la clase</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Química, 8.º básico. Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>Los elementos que forman a los seres vivos (C, H, O, N, P, S) y las biomoléculas que construyen.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 que se ajustan a la pantalla, con revelado por pasos y relojes. Flechas, espacio o clic para avanzar; N muestra las notas del presentador y P las abre en otra ventana.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro" data-herr="bcs">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>repaso para la prueba, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="bioelementos-caso-silicio/">El Caso del Silicio</a></h3>
+          <p class="sub">Repaso de bioelementos con un caso por resolver</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Química, 8.º básico. Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>Por qué la vida usa C, H, O y N: posición en la tabla, Imán y Escudo, radio y electronegatividad, comparación con Si, Na y gases nobles, armar moléculas y la explicación fundada para la pregunta de desarrollo.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 con revelado por pasos. Tres láminas para copiar al cuaderno con un temporizador de 4, 5 o 6,7 minutos. N muestra las notas del presentador.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro" data-herr="bqr">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 láminas</b><span>repaso para la prueba, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="bioelementos-repaso-presentacion/">Repaso de bioelementos</a></h3>
+          <p class="sub">Presentación de la clase de repaso</p>
+          <p class="estado">versión anterior</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Química, 8.º básico. Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>Los 4 bioelementos, de la tabla periódica a los enlaces, Imán y Escudo (C contra Si), por qué no sirven el silicio, el sodio ni los gases nobles, dibujar moléculas y un ensayo de prueba.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 con revelado por pasos. Tres láminas para copiar al cuaderno con un temporizador de 4, 5 o 6,7 minutos. N muestra las notas del presentador.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion tema" id="t-celula" data-tema="celula" aria-labelledby="h-celula">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Biología</p><h2 id="h-celula">La célula</h2></div>
+      <p class="riel-meta donde">8.º básico</p>
+    </header>
+    <div>
+      <p class="problema">¿Cómo está organizada una célula y qué entra y sale por su membrana?</p>
+      <article class="herr" data-tipo="pro" data-herr="co">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="celula-organelos-presentacion/">Una ciudad microscópica</a></h3>
+          <p class="sub">La célula y sus organelos</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Biología, 8.º básico. Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>Procarionte y eucarionte, célula animal y vegetal, los organelos principales con la analogía de la ciudad, y la relación entre estructura y función.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 que se ajustan a la pantalla, con revelado por pasos y relojes. Flechas, espacio o clic para avanzar; N muestra las notas del presentador y P las abre en otra ventana.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro" data-herr="dos">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>15 láminas</b><span>cuatro simuladores, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="difusion-osmosis-presentacion/">Difusión y osmosis</a></h3>
+          <p class="sub">Presentación con simuladores de membrana</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Biología, 8.º básico. Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>Permeabilidad de la membrana (impermeable, semipermeable y permeable), puertas para la glucosa, difusión, osmosis, la célula en agua pura y en agua salada, por qué se marchita una planta y la flecha del tiempo (video normal y en reversa, conducción del calor).</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 con revelado por pasos y tres simuladores que se manejan en la lámina. Dos láminas para copiar al cuaderno con temporizador. N muestra las notas del presentador.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion tema" id="t-ecosistemas" data-tema="ecosistemas" aria-labelledby="h-ecosistemas">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Biología</p><h2 id="h-ecosistemas">Ecosistemas y energía</h2></div>
+      <p class="riel-meta donde">1.º medio</p>
+    </header>
+    <div>
+      <p class="problema">¿Quién se come a quién, y cuánta energía llega a cada eslabón?</p>
+      <article class="herr" data-tipo="est" data-herr="cv">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>Celular</b><span>una escena, cuatro lentes</span></div></div>
+        <div>
+          <h3><a href="cerro-vivo/">El cerro vivo</a></h3>
+          <p class="sub">Simulación de ecología · recurso para resolver la guía</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Biología, primero medio (ecología). Cada estudiante la usa en su celular, de forma individual.</dd>
+            <dt>Entrena</dt>
+            <dd>Reconocer niveles de organización y factores bióticos y abióticos, clasificar interacciones con sus signos, predecir qué le pasa a una población de degús (sequía, más zorros, se corta el matorral), armar la trama y usar la regla del 10 % en pirámides de energía, número y biomasa.</dd>
+            <dt>Formato</dt>
+            <dd>Una escena dibujada de un cerro de la zona central con cuatro lentes: Niveles, Interacciones, Población y Energía (trama, cadena, tres pirámides y terreno). Primero se responde en papel y después se comprueba.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro" data-herr="tt">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="tramas-troficas-presentacion/">¿Quién se come a quién?</a></h3>
+          <p class="sub">Cadenas y tramas tróficas</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Biología, primero medio (ecología). Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>Productores, consumidores y descomponedores, niveles tróficos, el sentido de las flechas, la pérdida de energía por eslabón y cómo un cambio se propaga por una trama, con ejemplos de Chile.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 que se ajustan a la pantalla, con revelado por pasos y relojes. Flechas, espacio o clic para avanzar; N muestra las notas del presentador y P las abre en otra ventana.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro" data-herr="pt">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>un simulador, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="piramides-troficas-presentacion/">¿Cuánto mar necesita una orca?</a></h3>
+          <p class="sub">Pirámides tróficas</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Biología, primero medio (ecología). Se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>La regla del 10 %, pirámides de energía, número y biomasa (normales e invertidas), por qué hay pocos depredadores tope y dónde comemos en la pirámide.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 con revelado por pasos, relojes y un simulador de la pirámide de energía. N muestra las notas del presentador.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion tema" id="t-salud" data-tema="salud" aria-labelledby="h-salud">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Ciencias para la Ciudadanía</p><h2 id="h-salud">Salud y bienestar</h2></div>
+      <p class="riel-meta donde">3.º medio</p>
+    </header>
+    <div>
+      <p class="problema">¿Qué factores pesan en la salud propia, y qué hace una sustancia en el cerebro?</p>
+      <article class="herr" data-tipo="est" data-herr="ad">
+        <div class="herr-medio"><img src="img/autodiagnostico.webp" width="1400" height="386" alt="" loading="lazy" decoding="async"></div>
+        <div>
+          <h3><a href="autodiagnostico-bienestar-salud/">Autodiagnóstico de Bienestar y Salud</a></h3>
+          <p class="estado e-uso">en uso en clases</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Ciencias para la Ciudadanía, tercero medio, unidad 4.</dd>
+            <dt>Entrena</dt>
+            <dd>Factores biológicos, ambientales y sociales de la salud (alimentación, estrés y sueño, consumo, actividad física, entorno); elegir uno para investigar en grupo.</dd>
+            <dt>Resultado</dt>
+            <dd>Veinticuatro preguntas en seis bloques, semáforo por bloque y global. Guía para reflexionar, no diagnóstico.</dd>
+            <dt>Datos</dt>
+            <dd>Cálculo en el dispositivo; no guarda ni envía respuestas.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="sustancias-sinapsis-presentacion/">Sustancias y sinapsis</a></h3>
+          <p class="sub">Presentación de la sesión 1</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Ciencias para la Ciudadanía, tercero medio (Bienestar y Salud). Abre la secuencia de tres sesiones sobre sustancias y sistema nervioso; se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>La sinapsis química paso a paso, las cuatro formas en que una sustancia la altera (imitar, bloquear, impedir la recaptación, potenciar el GABA), el sistema de recompensa, el cerebro adolescente y la tolerancia.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 que se ajustan a la pantalla. Flechas, espacio, clic o deslizar para avanzar; tecla F para pantalla completa e índice con la tecla I.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion tema" id="t-pandemia" data-tema="pandemia" aria-labelledby="h-pandemia">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Ciencias para la Ciudadanía</p><h2 id="h-pandemia">Pandemia y vacunas</h2></div>
+      <p class="riel-meta donde">4.º medio</p>
+    </header>
+    <div>
+      <p class="problema">¿Cómo se frena un contagio, y qué dicen los datos reales de la pandemia?</p>
+      <article class="herr" data-tipo="est" data-herr="va">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>1 − 1/R₀</b><span>umbral de inmunidad de rebaño</span></div></div>
+        <div>
+          <h3><a href="vacunas-rebano/">Vacunas e inmunidad de rebaño</a></h3>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Ciencias para la Ciudadanía, cuarto medio, Bienestar y Salud.</dd>
+            <dt>Entrena</dt>
+            <dd>Por qué la protección de un grupo cuida también a quien no se vacunó: el umbral 1 − 1/R₀, un simulador de dos casos (cobertura alta y baja) y la lectura de datos reales de COVID-19 entre 2020 y 2022.</dd>
+            <dt>Formato</dt>
+            <dd>Página de lectura vertical, pensada para el celular.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="est" data-herr="cm">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 países</b><span>exceso de muertes y vacunación, mes a mes</span></div></div>
+        <div>
+          <h3><a href="covid-mapa/">Mapa de la pandemia</a></h3>
+          <p class="sub">Compara dos países</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Ciencias para la Ciudadanía, cuarto medio, Bienestar y Salud. Se trabaja en grupo, un par de países por hoja.</dd>
+            <dt>Entrena</dt>
+            <dd>Leer datos reales de COVID-19 de 2020 a 2022 (exceso de mortalidad y vacunación completa) y sacar una conclusión con sus límites: predecir, mirar meses clave, contrastar, buscar causas alternativas y distinguir correlación de causa.</dd>
+            <dt>Formato</dt>
+            <dd>Mapa animado con deslizador de meses. Pensado para el computador (mouse y teclado) y también para el celular; hay una copia sin conexión.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada. Los datos vienen de Our World in Data (CC BY 4.0).</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="pro" data-herr="cp">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>16 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
+        <div>
+          <h3><a href="clase-covid-presentacion/">Dos países frente al COVID-19</a></h3>
+          <p class="sub">Presentación de la clase</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Ciencias para la Ciudadanía, cuarto medio. Acompaña la clase de 90 minutos y se proyecta en la sala.</dd>
+            <dt>Entrena</dt>
+            <dd>R₀, inmunidad de rebaño y umbral con animaciones; exceso del mes y acumulado; los supuestos del modelo, que se revelan de a uno; y las etapas de la clase con su reloj.</dd>
+            <dt>Formato</dt>
+            <dd>Láminas de 16:9 que se ajustan a la pantalla. Flechas, espacio o clic para avanzar; tecla F para pantalla completa e índice con la tecla I.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion tema" id="t-paes" data-tema="paes" aria-labelledby="h-paes">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Ciencias</p><h2 id="h-paes">Preparación PAES</h2></div>
+      <p class="riel-meta donde">Enseñanza media</p>
+    </header>
+    <div>
+      <p class="problema">Un mapa de lo que ya se domina y de lo que falta, sin nota.</p>
+      <article class="herr" data-tipo="est" data-herr="paes">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>Atlas</b><span>mapa de aprendizaje, sin nota</span></div></div>
+        <div>
+          <h3><a href="diagnostico-paes/">Atlas, diagnóstico PAES Ciencias</a></h3>
+          <p class="estado e-nuevo">demostración técnica · aún no se aplica a estudiantes</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Enseñanza media, preparación de la PAES de Ciencias.</dd>
+            <dt>Entrena</dt>
+            <dd>Habilidades científicas del marco PAES. Una sesión breve que termina en un mapa cualitativo de lo que ya se domina y de lo que falta, y una práctica de Biología por unidad (banco en revisión docente).</dd>
+            <dt>Datos</dt>
+            <dd>Sin nombres ni nota. El avance queda en el dispositivo y funciona sin conexión.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion tema" id="t-ingles" data-tema="ingles" aria-labelledby="h-ingles">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Aparte, en inglés</p><h2 id="h-ingles">Year 8 Science y History</h2></div>
+      <p class="riel-meta donde">Currículo australiano</p>
+    </header>
+    <div>
+      <p class="intro">Material en inglés, alineado al currículo australiano (Year 8). No forma parte del trabajo de aula; se lista aparte para no mezclarlo.</p>
+      <article class="herr" data-tipo="est" data-herr="en">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>15 slides</b><span>lesson + test-style checkpoint</span></div></div>
+        <div>
+          <h3><a href="energy-lesson/">Energy: types, transformations and efficiency</a></h3>
+          <p class="sub">Year 8 Science (Physical Sciences)</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Year 8, Physical Sciences. En inglés australiano; se recorre junto a un adulto.</dd>
+            <dt>Entrena</dt>
+            <dd>Tipos de energía, cadenas de transformación, conservación de la energía, eficiencia con su fórmula y diagramas de Sankey a escala.</dd>
+            <dt>Formato</dt>
+            <dd>Una página de diapositivas que se recorre con flechas o espacio; actividades interactivas y notas para el adulto en español (tecla N).</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="est" data-herr="ch">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>118</b><span>elements, four colour modes</span></div></div>
+        <div>
+          <h3><a href="chemistry-study/">Atoms and the periodic table</a></h3>
+          <p class="sub">Year 8 Science (Chemical Sciences)</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Year 8, Chemical Sciences. En inglés australiano; página de estudio.</dd>
+            <dt>Entrena</dt>
+            <dd>Estructura del átomo con un constructor interactivo, la tabla periódica completa, tendencias periódicas y metales, metaloides y no metales; extensión opcional a enlace químico.</dd>
+            <dt>Formato</dt>
+            <dd>Una página de estudio para recorrer a su ritmo.</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="est" data-herr="rc">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>10 slides</b><span>lesson + rock detective</span></div></div>
+        <div>
+          <h3><a href="rock-cycle/">The rock cycle</a></h3>
+          <p class="sub">Year 8 Science (Earth and Space Sciences)</p>
+          <p class="estado e-nuevo">recién publicada</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Year 8, Earth and Space Sciences. En inglés australiano; se recorre junto a un adulto.</dd>
+            <dt>Entrena</dt>
+            <dd>Rocas ígneas, sedimentarias y metamórficas, los procesos que las conectan, sus escalas de tiempo y cómo su formación explica sus propiedades y usos.</dd>
+            <dt>Formato</dt>
+            <dd>Una página de diapositivas que se recorre con flechas o espacio; actividades interactivas y notas para el adulto en español (tecla N).</dd>
+            <dt>Datos</dt>
+            <dd>No guarda ni envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="herr" data-tipo="est" data-herr="bd">
+        <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>1347–1353</b><span>four sources, ten questions</span></div></div>
+        <div>
+          <h3><a href="black-death-skills-lab/">The Black Death: a historian’s skills lab</a></h3>
+          <p class="sub">Year 8 HASS (History)</p>
+          <dl class="campos">
+            <dt>Para</dt>
+            <dd>Year 8, History. En inglés australiano; se completa junto a un adulto.</dd>
+            <dt>Entrena</dt>
+            <dd>Analizar fuentes («¿puedo confiar en esta fuente?»), encadenar causa y consecuencia y argumentar a partir de la evidencia, con cuatro fuentes y diez preguntas.</dd>
+            <dt>Datos</dt>
+            <dd>Las respuestas escritas se guardan sólo en el navegador; no se envía nada.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion fuera" id="red" aria-labelledby="h-red">
+  <div class="pagina dos">
+    <header class="riel">
+      <div class="riel-top"><p class="kicker">Fondo</p><h2 id="h-red">La red de conceptos</h2></div>
+    </header>
+    <div>
     <p class="intro">El fondo ilustra una idea: lo que no se repasa se olvida. Cada punto es un concepto de ciencias del currículum escolar; varios son los temas de estas herramientas. Si no ves el fondo, o prefieres leerlo, esta es la lista.</p>
     <details class="mas" id="red-detalle">
       <summary>Conceptos y relaciones de la red</summary>
       <div class="redlista" id="red-lista"></div>
     </details>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer><div class="pagina"><a href="https://bengrez.github.io/">← Benjamín Moreira-Grez</a> · Herramientas de aula · Santiago, Chile. Sin cookies ni servicios externos; las herramientas dicen en su ficha qué guardan.</div></footer>
+<footer><div class="pagina">Herramientas de aula. Sin cookies ni cuentas; cada ficha dice qué guarda la herramienta y dónde.</div></footer>
 
 <script>
 /* Tema claro u oscuro: parte del sistema; el botón lo cambia y lo recuerda en este navegador (la misma clave «tema» del sitio). */
@@ -580,11 +712,35 @@ footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-family:
 })();
 </script>
 
+<script>
+/* Filtro por forma de uso: «para cada estudiante» (data-tipo="est": se abre en el celular o el computador) o «para proyectar» (data-tipo="pro").
+   Sin JS no aparece y se ve todo. Un tema sin fichas visibles se oculta, también en el índice. ES5. */
+(function(){
+  var g=document.getElementById('filtro'), nota=document.getElementById('filtro-nota');
+  if(!g||!document.querySelectorAll) return;
+  var bs=[].slice.call(g.querySelectorAll('button')), secs=[].slice.call(document.querySelectorAll('section.tema'));
+  var TXT={est:' para cada estudiante, en su celular o computador.',pro:' para proyectar en la sala.'};
+  function aplicar(f){
+    var total=0;
+    secs.forEach(function(sec){
+      var n=0;
+      [].slice.call(sec.querySelectorAll('article.herr')).forEach(function(a){ var ok=(f==='todo'||a.getAttribute('data-tipo')===f); a.hidden=!ok; if(ok) n++; });
+      sec.hidden=(n===0); total+=n;
+      var li=document.querySelector('.temas li[data-tema="'+sec.getAttribute('data-tema')+'"]'); if(li) li.hidden=(n===0);
+    });
+    bs.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f')===f ? 'true' : 'false'); });
+    nota.textContent = (f==='todo') ? '' : (total===1 ? 'Un recurso' : total+' recursos')+TXT[f];
+  }
+  bs.forEach(function(b){ b.addEventListener('click',function(){ aplicar(b.getAttribute('data-f')); }); });
+  g.hidden=false;
+})();
+</script>
+
 <script src="datos/herramienta-conceptos.js"></script>
 <script>
 /*RED-CONCEPTOS-START*/
 /* Fondo del hub: una red de conceptos de ciencias que crece como la raíz del sitio principal y aprende (aula-herramientas, 2026-10-16).
-   Mismo lugar y mismo modo de crecer que la raíz de bengrez.github.io (quimiotaxis.js, iteración 043): nace arriba, en el margen izquierdo, centrada entre el
+   Crece como una raíz: nace arriba, en el margen izquierdo, centrada entre el
    borde de la ventana y la columna de texto, y baja por colonización del espacio (Runions, Lane y Prusinkiewicz 2007): un eje principal con gravitropismo y
    puntas laterales que salen de él (plagiotropismo que se cierra con el largo), atraídas por puntos de «nutriente» repartidos en el margen, que ninguna otra punta
    puede quitarles y que se consumen al alcanzarlos. La diferencia con la raíz: cada punta que avanza descubre un concepto. Cada cierto largo del trazado deja un

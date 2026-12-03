@@ -21,7 +21,6 @@
     "../access.html",
     "../manifest.webmanifest",
     "../assets/icon.svg",
-    "../assets/escudo-ide.svg",
     "../src/styles.css",
     "../src/print.css",
     "../src/app.mjs",

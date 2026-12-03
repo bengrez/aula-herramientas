@@ -1,4 +1,4 @@
-Fuentes del hub (las mismas que usa https://bengrez.github.io), guardadas aquí para que la página no pida nada a Google Fonts.
+Fuentes del hub, guardadas aquí para que la página no pida nada a Google Fonts.
 
   bricolage-400/500/600.woff2          Bricolage Grotesque (The Bricolage Grotesque Project Authors)   OFL-BricolageGrotesque.txt
   sourceserif4-400/600/400-italic.woff2  Source Serif 4 (The Source Serif 4 Project Authors, Adobe)      OFL-SourceSerif4.txt
