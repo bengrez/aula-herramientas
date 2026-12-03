@@ -28,6 +28,7 @@
 :root{
   --bg:#FAF9F6; --surface:#F0EEE8; --ink:#1B1A17; --muted:#5B5955; --rule:#DAD7CF; --rule-strong:#B5B1A6;
   --accent:#900008; --accent-ink:#7A0007; --velo:rgba(250,249,246,.8); --e-uso:#3F7A55; --e-dev:#77746D; --tex:url(img/textura-claro.png); --tex-tono:rgba(27,26,23,.03);
+  --a-qui:#7B323C; --a-bio:#366349; --a-fis:#39577F; --a-tie:#6B5A2A; --a-ciu:#5E4380; --a-his:#5B5047; --a-cie:#1B1A17; --n1:#E8E7E4; --n2:#DBDAD7; --n3:#CDCCC9; --n4:#C0BFBC; --n5:#B3B2AF; --n6:#A5A4A1;
   --tq:#7B323C; --tb:#366349; --tf:#39577F; --tt:#6B5A2A;   /* tonos de las disciplinas: el acento girado en el círculo de color (química = el mismo burdeos, más suave; biología, verde; física, azul), con la misma luminosidad */
   --display:"Bricolage Grotesque","Bricolage Respaldo",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
   --body:"Source Serif 4","Source Serif Respaldo",Georgia,"Times New Roman",serif;
@@ -39,12 +40,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
-    --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
+    --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --a-qui:#DD9C92; --a-bio:#93C8A5; --a-fis:#94B5DB; --a-tie:#CDB98A; --a-ciu:#BCA6DE; --a-his:#BCAF9F; --a-cie:#ECE9E2; --n1:#292826; --n2:#343230; --n3:#3E3D3B; --n4:#494845; --n5:#545250; --n6:#5F5D5A; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
-  --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
+  --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --a-qui:#DD9C92; --a-bio:#93C8A5; --a-fis:#94B5DB; --a-tie:#CDB98A; --a-ciu:#BCA6DE; --a-his:#BCAF9F; --a-cie:#ECE9E2; --n1:#292826; --n2:#343230; --n3:#3E3D3B; --n4:#494845; --n5:#545250; --n6:#5F5D5A; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--bar) + 1rem);overflow-anchor:none}
@@ -112,6 +113,21 @@ h1{font-size:clamp(2.5rem,5.4vw + 1rem,5.2rem);line-height:.98;letter-spacing:-.
 .estado::before{content:"";display:inline-block;width:.66em;height:.66em;margin-right:.5em;border-radius:50%;border:1.5px solid var(--accent)}
 .e-uso::before{background:var(--e-uso);border-color:var(--e-uso)}
 .e-nuevo::before{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+
+
+/* ---- etiquetas de asignatura y nivel (ronda 3, 2026-12-03) ----
+   Asignatura: un color fijo (texto, borde y punto); son los tonos de disciplina de la red (química, biología, física, Tierra) más Ciudadanía e
+   Historia. Nivel: una escala sobria de papel a tinta, de 7.º básico (n1) a 4.º medio (n6), con texto en tinta. Todo pasa AA (≥ 4,5:1) en claro y
+   oscuro, también sobre la textura (peor caso 4,9:1), y el texto dice siempre la asignatura y el nivel: el color no es la única pista. */
+.etiquetas{display:flex;flex-wrap:wrap;gap:.35rem .4rem;margin-top:.5rem}
+.et{display:inline-flex;align-items:center;gap:.45em;font-family:var(--mono);font-size:.74rem;line-height:1.25;padding:.2rem .5rem;border:1px solid;border-radius:2px;white-space:nowrap}
+.asig{color:var(--c);border-color:var(--c)}
+.asig::before{content:"";flex:none;width:.55em;height:.55em;border-radius:50%;background:var(--c)}
+.a-qui{--c:var(--a-qui)}.a-bio{--c:var(--a-bio)}.a-fis{--c:var(--a-fis)}.a-tie{--c:var(--a-tie)}.a-ciu{--c:var(--a-ciu)}.a-his{--c:var(--a-his)}.a-cie{--c:var(--a-cie)}
+.nivel{color:var(--ink);background:var(--n);border-color:var(--rule-strong)}
+.n1{--n:var(--n1)}.n2{--n:var(--n2)}.n3{--n:var(--n3)}.n4{--n:var(--n4)}.n5{--n:var(--n5)}.n6{--n:var(--n6)}
+.nm{--n:transparent;border-style:dashed}   /* enseñanza media completa: sin un paso de la escala */
+.temas .etiquetas{margin-top:0;margin-bottom:.2rem}
 
 /* ---- índice por tema y filtro por forma de uso ---- */
 .filtro{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem;font-family:var(--display);font-size:.95rem}
@@ -208,14 +224,14 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
       </div>
       <p class="filtro-nota" id="filtro-nota" aria-live="polite"></p>
       <ul class="lista temas">
-        <li data-tema="cambios"><a href="#t-cambios"><span class="kicker">Química, 7.º básico</span><span class="tit">Cambios físicos y químicos</span><span class="que">Cambios físicos y químicos, Repaso de cambios químicos</span></a></li>
-        <li data-tema="tabla"><a href="#t-tabla"><span class="kicker">Química, 8.º básico</span><span class="tit">Tabla periódica y bioelementos</span><span class="que">Tabla periódica reactiva, Bioelementos, El Caso del Silicio, Repaso de bioelementos</span></a></li>
-        <li data-tema="celula"><a href="#t-celula"><span class="kicker">Biología, 8.º básico</span><span class="tit">La célula</span><span class="que">Una ciudad microscópica, Difusión y osmosis</span></a></li>
-        <li data-tema="ecosistemas"><a href="#t-ecosistemas"><span class="kicker">Biología, 1.º medio</span><span class="tit">Ecosistemas y energía</span><span class="que">El cerro vivo, ¿Quién se come a quién?, ¿Cuánto mar necesita una orca?</span></a></li>
-        <li data-tema="salud"><a href="#t-salud"><span class="kicker">Ciencias para la Ciudadanía, 3.º medio</span><span class="tit">Salud y bienestar</span><span class="que">Autodiagnóstico de Bienestar y Salud, Sustancias y sinapsis</span></a></li>
-        <li data-tema="pandemia"><a href="#t-pandemia"><span class="kicker">Ciencias para la Ciudadanía, 4.º medio</span><span class="tit">Pandemia y vacunas</span><span class="que">Vacunas e inmunidad de rebaño, Mapa de la pandemia, Dos países frente al COVID-19</span></a></li>
-        <li data-tema="paes"><a href="#t-paes"><span class="kicker">Ciencias, enseñanza media</span><span class="tit">Preparación PAES</span><span class="que">Atlas, diagnóstico PAES Ciencias</span></a></li>
-        <li data-tema="ingles"><a href="#t-ingles"><span class="kicker">Aparte, en inglés</span><span class="tit">Year 8 Science y History</span><span class="que">Energy: types, transformations and efficiency, Atoms and the periodic table, The rock cycle, The Black Death: a historian’s skills lab</span></a></li>
+        <li data-tema="cambios"><a href="#t-cambios"><span class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n1">7.º básico</span></span><span class="tit">Cambios físicos y químicos</span><span class="que">Cambios físicos y químicos, Repaso de cambios químicos</span></a></li>
+        <li data-tema="tabla"><a href="#t-tabla"><span class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n2">8.º básico</span></span><span class="tit">Tabla periódica y bioelementos</span><span class="que">Tabla periódica reactiva, Bioelementos, El Caso del Silicio, Repaso de bioelementos</span></a></li>
+        <li data-tema="celula"><a href="#t-celula"><span class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n2">8.º básico</span></span><span class="tit">La célula</span><span class="que">Una ciudad microscópica, Difusión y osmosis</span></a></li>
+        <li data-tema="ecosistemas"><a href="#t-ecosistemas"><span class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">1.º medio</span></span><span class="tit">Ecosistemas y energía</span><span class="que">El cerro vivo, ¿Quién se come a quién?, ¿Cuánto mar necesita una orca?</span></a></li>
+        <li data-tema="salud"><a href="#t-salud"><span class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n5">3.º medio</span></span><span class="tit">Salud y bienestar</span><span class="que">Autodiagnóstico de Bienestar y Salud, Sustancias y sinapsis</span></a></li>
+        <li data-tema="pandemia"><a href="#t-pandemia"><span class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n6">4.º medio</span></span><span class="tit">Pandemia y vacunas</span><span class="que">Vacunas e inmunidad de rebaño, Mapa de la pandemia, Dos países frente al COVID-19</span></a></li>
+        <li data-tema="paes"><a href="#t-paes"><span class="etiquetas"><span class="et asig a-cie">Ciencias</span> <span class="et nivel nm">Enseñanza media</span></span><span class="tit">Preparación PAES</span><span class="que">Atlas, diagnóstico PAES Ciencias</span></a></li>
+        <li data-tema="ingles"><a href="#t-ingles"><span class="etiquetas"><span class="et nivel n2">Year 8</span> <span class="kicker">aparte, en inglés</span></span><span class="tit">Year 8 Science y History</span><span class="que">Energy: types, transformations and efficiency, Atoms and the periodic table, The rock cycle, The Black Death: a historian’s skills lab</span></a></li>
       </ul>
     </div>
   </div>
@@ -234,6 +250,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="cambios-quimicos-presentacion/">Cambios físicos y químicos</a></h3>
           <p class="sub">Presentación de la clase</p>
+          <p class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n1">7.º básico</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -252,6 +269,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="cambios-quimicos-repaso-presentacion/">Repaso de cambios químicos</a></h3>
           <p class="sub">Presentación de la clase de repaso</p>
+          <p class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n1">7.º básico</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -282,6 +300,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="tabla-periodica-reactiva/">Tabla periódica reactiva</a></h3>
           <p class="sub">Imán y Escudo</p>
+          <p class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n2">8.º básico</span></p>
           <p class="estado e-uso">en uso en clases</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -300,6 +319,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="bioelementos-presentacion/">Bioelementos</a></h3>
           <p class="sub">Presentación de la clase</p>
+          <p class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n2">8.º básico</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -318,6 +338,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="bioelementos-caso-silicio/">El Caso del Silicio</a></h3>
           <p class="sub">Repaso de bioelementos con un caso por resolver</p>
+          <p class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n2">8.º básico</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -336,6 +357,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="bioelementos-repaso-presentacion/">Repaso de bioelementos</a></h3>
           <p class="sub">Presentación de la clase de repaso</p>
+          <p class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n2">8.º básico</span></p>
           <p class="estado">versión anterior</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -366,6 +388,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="celula-organelos-presentacion/">Una ciudad microscópica</a></h3>
           <p class="sub">La célula y sus organelos</p>
+          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n2">8.º básico</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -384,6 +407,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="difusion-osmosis-presentacion/">Difusión y osmosis</a></h3>
           <p class="sub">Presentación con simuladores de membrana</p>
+          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n2">8.º básico</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -414,6 +438,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="cerro-vivo/">El cerro vivo</a></h3>
           <p class="sub">Simulación de ecología · recurso para resolver la guía</p>
+          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">1.º medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -432,6 +457,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="tramas-troficas-presentacion/">¿Quién se come a quién?</a></h3>
           <p class="sub">Cadenas y tramas tróficas</p>
+          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">1.º medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -450,6 +476,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="piramides-troficas-presentacion/">¿Cuánto mar necesita una orca?</a></h3>
           <p class="sub">Pirámides tróficas</p>
+          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">1.º medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -479,6 +506,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div class="herr-medio"><img src="img/autodiagnostico.webp" width="1400" height="386" alt="" loading="lazy" decoding="async"></div>
         <div>
           <h3><a href="autodiagnostico-bienestar-salud/">Autodiagnóstico de Bienestar y Salud</a></h3>
+          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n5">3.º medio</span></p>
           <p class="estado e-uso">en uso en clases</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -497,6 +525,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="sustancias-sinapsis-presentacion/">Sustancias y sinapsis</a></h3>
           <p class="sub">Presentación de la sesión 1</p>
+          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n5">3.º medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -526,6 +555,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>1 − 1/R₀</b><span>umbral de inmunidad de rebaño</span></div></div>
         <div>
           <h3><a href="vacunas-rebano/">Vacunas e inmunidad de rebaño</a></h3>
+          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n6">4.º medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -544,6 +574,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="covid-mapa/">Mapa de la pandemia</a></h3>
           <p class="sub">Compara dos países</p>
+          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n6">4.º medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -562,6 +593,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="clase-covid-presentacion/">Dos países frente al COVID-19</a></h3>
           <p class="sub">Presentación de la clase</p>
+          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n6">4.º medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -591,6 +623,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>Atlas</b><span>mapa de aprendizaje, sin nota</span></div></div>
         <div>
           <h3><a href="diagnostico-paes/">Atlas, diagnóstico PAES Ciencias</a></h3>
+          <p class="etiquetas"><span class="et asig a-cie">Ciencias</span> <span class="et nivel nm">Enseñanza media</span></p>
           <p class="estado e-nuevo">demostración técnica · aún no se aplica a estudiantes</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -619,6 +652,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="energy-lesson/">Energy: types, transformations and efficiency</a></h3>
           <p class="sub">Year 8 Science (Physical Sciences)</p>
+          <p class="etiquetas"><span class="et asig a-fis">Física</span> <span class="et nivel n2">Year 8</span></p>
           <dl class="campos">
             <dt>Para</dt>
             <dd>Year 8, Physical Sciences. En inglés australiano; se recorre junto a un adulto.</dd>
@@ -636,6 +670,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="chemistry-study/">Atoms and the periodic table</a></h3>
           <p class="sub">Year 8 Science (Chemical Sciences)</p>
+          <p class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n2">Year 8</span></p>
           <dl class="campos">
             <dt>Para</dt>
             <dd>Year 8, Chemical Sciences. En inglés australiano; página de estudio.</dd>
@@ -653,6 +688,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="rock-cycle/">The rock cycle</a></h3>
           <p class="sub">Year 8 Science (Earth and Space Sciences)</p>
+          <p class="etiquetas"><span class="et asig a-tie">Ciencias de la Tierra</span> <span class="et nivel n2">Year 8</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -671,6 +707,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="black-death-skills-lab/">The Black Death: a historian’s skills lab</a></h3>
           <p class="sub">Year 8 HASS (History)</p>
+          <p class="etiquetas"><span class="et asig a-his">Historia</span> <span class="et nivel n2">Year 8</span></p>
           <dl class="campos">
             <dt>Para</dt>
             <dd>Year 8, History. En inglés australiano; se completa junto a un adulto.</dd>
