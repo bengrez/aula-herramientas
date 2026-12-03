@@ -26,12 +26,6 @@ window.HERRAMIENTA_CONCEPTOS = {
     conceptos: ['tab', 'rad', 'ion', 'neg', 'enl']
   },
 
-  /* Autodiagnóstico de Bienestar y Salud. Ficha: «factores biológicos, ambientales y sociales de la salud (alimentación, estrés y sueño, consumo, actividad física, entorno)». */
-  ad: {
-    nombre: 'Autodiagnóstico de Bienestar y Salud',
-    conceptos: ['sal', 'ali', 'act', 'sue']
-  },
-
   /* Vacunas e inmunidad de rebaño. Ficha: «el umbral 1 − 1/R₀, un simulador de dos casos (cobertura alta y baja) y datos reales de COVID-19 entre 2020 y 2022». */
   va: {
     nombre: 'Vacunas e inmunidad de rebaño',

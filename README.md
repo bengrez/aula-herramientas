@@ -11,9 +11,6 @@ Publicado con GitHub Pages: https://bengrez.github.io/aula-herramientas/
   offline-first con sesión versionada, mapa cualitativo, impresión y recuperación CSV. La versión
   preparada actualmente es una demostración técnica bloqueada: los ítems son de relleno y no debe
   aplicarse a estudiantes. Su backend Supabase opcional todavía no está configurado.
-- [`autodiagnostico-bienestar-salud/`](autodiagnostico-bienestar-salud/) — Autodiagnóstico de
-  Bienestar y Salud (III° medio, Cs. Ciudadanía, Unidad 4). Cuestionario de 24 preguntas en 6
-  bloques, semáforo de resultado, sin envío de datos.
 - [`tabla-periodica-reactiva/`](tabla-periodica-reactiva/) — Tabla periódica reactiva, Imán y
   Escudo (8° Básico, Química, Guía N° 3). Explora tendencias por posición, compara dos elementos y
   predice el tipo de enlace, practica con preguntas al azar. Los datos de los 118 elementos viven en
@@ -87,23 +84,31 @@ se lista separado para no mezclarlo.
   Autocontenido, sin dependencias externas. Las respuestas escritas se guardan sólo en
   `localStorage` del navegador; no envía datos.
 
-## El hub (`index.html`)
+## El hub (`index.html`): «Aula Recursos»
+
+El hub se llama **Aula Recursos** desde el 2026-12-03 (la dirección `aula-herramientas/` no cambia, por los QR impresos). Es una página
+más del sitio de su autor: lleva su nombre y la barra completa del sitio (enlaces absolutos a `bengrez.github.io`). El Autodiagnóstico de
+Bienestar y Salud se borró ese día (carpeta, ficha, captura y mapeo); su dirección ya no existe.
 
 Página de entrada en papel y tinta, claro y oscuro (clave `tema` del navegador), con una ficha «Para / Entrena» por herramienta.
 Las secciones siguen una estructura de riel: rótulo y título a la izquierda, fichas a la derecha con una línea fina encima; en el celular el
 título queda fijo bajo la barra.
 
 - **Por tema** (desde 2026-12-03): un índice (`#temas`) con cada tema, su asignatura y nivel, y los nombres de sus recursos; debajo, una
-  sección por tema (`<section class="seccion tema" data-tema="…">`), con una pregunta que lo resume y sus fichas, primero lo que usa cada
-  estudiante y después lo que se proyecta. Lo que está en inglés va aparte, al final.
+  sección por tema (`<section class="seccion tema" data-tema="…">`) con sus fichas, primero lo que usa cada
+  estudiante y después lo que se proyecta (desde el 2026-12-03, sin una pregunta de apertura). Lo que está en inglés va aparte, al final.
+- **Dos filtros que se combinan** (2026-12-03): «Cómo se usa» y «Asignatura». Los botones de asignatura los arma el script con las asignaturas
+  de las etiquetas de las fichas (la clase `a-…`), en su orden y con su color; no hay una lista aparte que mantener.
 - **Filtro por forma de uso**: cada ficha lleva `data-tipo="est"` (cada estudiante la abre en su celular o computador) o `data-tipo="pro"`
   (se proyecta en la sala). Los botones «Todo / Para cada estudiante / Para proyectar» ocultan las fichas y los temas que no calzan; sin JS
   no aparecen y se ve todo. Para agregar una herramienta: su ficha dentro del tema que corresponde, con su `data-tipo`, su nombre en la
   línea del índice y su entrada en `datos/herramienta-conceptos.js`.
 - **Etiquetas de asignatura y nivel** (2026-12-03; más chicas y tenues desde la ronda 4, para no competir con la red): cada ficha y cada tema del índice llevan dos etiquetas, la asignatura con su color fijo
   (`.asig .a-qui|a-bio|a-fis|a-tie|a-ciu|a-his|a-cie`: texto, borde y punto; química, biología, física y Tierra son los tonos de la red) y el
-  nivel con una escala sobria de papel a tinta (`.nivel .n1` 7.º básico … `.n6` 4.º medio; `.nm`, enseñanza media, borde punteado; Year 8 = `n2`).
-  Contraste ≥ 4,5:1 en claro y oscuro, también sobre la textura; el texto dice siempre la asignatura y el nivel. Al agregar una ficha, agregar
+  nivel con una escala sobria de papel a tinta (`.nivel .n1` 7.º básico … `.n6` IV° medio; `.nm`, enseñanza media, borde punteado; Year 8 = `n2`).
+  Desde el 2026-12-03, aún más tenues (punto al 50 %, nivel en `--n-txt` sobre una escala de la mitad de intensidad), con los niveles de media en
+  romano (I° a IV° medio) y la asignatura con su nombre completo («Ciencias para la Ciudadanía»).
+  Contraste ≥ 4,5:1 en claro y oscuro, también sobre el píxel más oscuro de la textura (peor caso 5,0:1 en claro y 4,8:1 en oscuro); el texto dice siempre la asignatura y el nivel. Al agregar una ficha, agregar
   también su `<p class="etiquetas">` (después del subtítulo y antes del estado).
 - **Medidas y componentes** (2026-12-03): barra (marca, índice, pausa y tema), columna, márgenes, títulos, secciones (riel a la izquierda y texto a la
   derecha, mitad y mitad), índice, fichas, botones y pie siguen un solo sistema de medidas; no cambiar uno sin revisar los demás. La red del fondo vive
@@ -112,8 +117,8 @@ título queda fijo bajo la barra.
 - **Textura del fondo** (2026-12-03): papel con grano en toda la página, una capa fija `body::after` (tono de la tinta al 3 % y una tesela de
   grano de 128 px del dispositivo, `img/textura-claro.png` e `img/textura-oscuro.png`, 9 KB cada una; sólo se descarga la del tema activo).
   Sin JS, `pointer-events:none`, oculta al imprimir; no cambia el rendimiento al desplazar en el celular.
-- **Anónimo**: el hub y las herramientas no nombran a su autor, al colegio ni a cursos con letra, y no enlazan a otros sitios propios. La
-  única URL propia que aparece es la de este repositorio (en los QR y las láminas que dicen a dónde entrar).
+- **Autoría** (cambia el 2026-12-03; antes era anónimo): el hub lleva el nombre de su autor en la barra y el título, y enlaza al resto de su sitio.
+  Las herramientas siguen sin nombrar al colegio ni a cursos con letra, y no traen datos de estudiantes. Sus pies no se tocaron: siguen sin nombre.
 - **Contrato de las fichas** (hay un lector automático que toma el estado de algunas): cada ficha es un `<article class="herr" …>` con `<h3><a href="carpeta/">` y un
   `<p class="estado …">texto</p>` sin etiquetas dentro; los textos de estado son un vocabulario cerrado («en uso en clases», «recién
   publicada», «publicada», «versión anterior»…). No cambiarlos sin avisar. El fondo es una **red de conceptos que crece como una raíz y aprende**, dibujada en un canvas
@@ -143,7 +148,7 @@ título queda fijo bajo la barra.
   `node tests/mapeo.mjs` comprueba que sus ids existan en `C` y que cada tarjeta (`data-herr`) tenga entrada.
 - Para pruebas: `window.redConceptos` (`estado()`, `avanzar(seg)`, `apuntar(x, y)`, `soltar()`, `costoMs()`, `desglose()`, `rotulos()`, `llenar(luz)`, `pausa(b)`, `enfocar(id)`).
 
-Cada herramienta trae un enlace «← Herramientas de aula» al principio y un pie con él. En `diagnostico-paes/` (PWA con service worker y CSP que no admite estilos
+Cada herramienta trae un enlace «← Aula Recursos» al principio y un pie con él. En `diagnostico-paes/` (PWA con service worker y CSP que no admite estilos
 en línea) el estilo está en `src/styles.css` y se subió `CACHE_VERSION` en `sw.js` para que el modo sin conexión recoja el cambio. Las imágenes de `img/` son fragmentos de la interfaz de cada herramienta.
 
 ## Convención

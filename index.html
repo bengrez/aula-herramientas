@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Herramientas de aula · Benjamín Moreira-Grez</title>
+<title>Aula Recursos · Benjamín Moreira-Grez</title>
 <meta name="description" content="Herramientas web para explorar, practicar y recoger evidencia formativa en clases de ciencias. Se abren en el navegador, sin instalar nada.">
 <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
@@ -28,7 +28,7 @@
 :root{
   --bg:#FAF9F6; --surface:#F0EEE8; --ink:#1B1A17; --muted:#5B5955; --rule:#DAD7CF; --rule-strong:#B5B1A6;
   --accent:#900008; --accent-ink:#7A0007; --velo:rgba(250,249,246,.8); --e-uso:#3F7A55; --e-dev:#77746D; --tex:url(img/textura-claro.png); --tex-tono:rgba(27,26,23,.03);
-  --a-qui:#7B323C; --a-bio:#366349; --a-fis:#39577F; --a-tie:#6B5A2A; --a-ciu:#5E4380; --a-his:#5B5047; --a-cie:#1B1A17; --n1:#F1F0ED; --n2:#E8E7E4; --n3:#DFDEDB; --n4:#D6D5D2; --n5:#CDCCC9; --n6:#C4C3C0;
+  --a-qui:#7B323C; --a-bio:#366349; --a-fis:#39577F; --a-tie:#6B5A2A; --a-ciu:#5E4380; --a-his:#5B5047; --a-cie:#1B1A17; --n-txt:#4A4844; --n1:#F4F3F0; --n2:#EFEEEB; --n3:#EAE9E6; --n4:#E5E4E1; --n5:#E0DFDC; --n6:#DBDAD7;
   --tq:#7B323C; --tb:#366349; --tf:#39577F; --tt:#6B5A2A;   /* tonos de las disciplinas: el acento girado en el círculo de color (química = el mismo burdeos, más suave; biología, verde; física, azul), con la misma luminosidad */
   --display:"Bricolage Grotesque","Bricolage Respaldo",system-ui,"Segoe UI",Helvetica,Arial,sans-serif;
   --body:"Source Serif 4","Source Serif Respaldo",Georgia,"Times New Roman",serif;
@@ -40,12 +40,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
-    --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --a-qui:#DD9C92; --a-bio:#93C8A5; --a-fis:#94B5DB; --a-tie:#CDB98A; --a-ciu:#BCA6DE; --a-his:#BCAF9F; --a-cie:#ECE9E2; --n1:#201F1E; --n2:#292826; --n3:#31302E; --n4:#3A3937; --n5:#43413F; --n6:#4B4A47; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
+    --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --a-qui:#DD9C92; --a-bio:#93C8A5; --a-fis:#94B5DB; --a-tie:#CDB98A; --a-ciu:#BCA6DE; --a-his:#BCAF9F; --a-cie:#ECE9E2; --n-txt:#B8B4AC; --n1:#1A1918; --n2:#1E1D1C; --n3:#222120; --n4:#262524; --n5:#2A2928; --n6:#2E2D2C; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#131211; --surface:#1C1A18; --ink:#ECE9E2; --muted:#A39F97; --rule:#2C2926; --rule-strong:#45413C;
-  --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --a-qui:#DD9C92; --a-bio:#93C8A5; --a-fis:#94B5DB; --a-tie:#CDB98A; --a-ciu:#BCA6DE; --a-his:#BCAF9F; --a-cie:#ECE9E2; --n1:#201F1E; --n2:#292826; --n3:#31302E; --n4:#3A3937; --n5:#43413F; --n6:#4B4A47; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
+  --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --a-qui:#DD9C92; --a-bio:#93C8A5; --a-fis:#94B5DB; --a-tie:#CDB98A; --a-ciu:#BCA6DE; --a-his:#BCAF9F; --a-cie:#ECE9E2; --n-txt:#B8B4AC; --n1:#1A1918; --n2:#1E1D1C; --n3:#222120; --n4:#262524; --n5:#2A2928; --n6:#2E2D2C; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 1rem);overflow-anchor:none}
@@ -123,16 +123,18 @@ h1{font-size:clamp(2.3rem,2.5vw + 1rem,3.6rem);line-height:.98;letter-spacing:-.
 
 /* ---- etiquetas de asignatura y nivel (ronda 3, 2026-12-03) ----
    Asignatura: un color fijo (texto, borde y punto); son los tonos de disciplina de la red (química, biología, física, Tierra) más Ciudadanía e
-   Historia. Nivel: una escala sobria de papel a tinta, de 7.º básico (n1) a 4.º medio (n6), con texto en tinta.
+   Historia. Nivel: una escala sobria de papel a tinta, de 7.º básico (n1) a IV° medio (n6), con texto en tinta.
    Ronda 4 (para no quitarle protagonismo a la red del fondo): más chicas, la asignatura sin contorno (punto al 75 % y texto), el relleno del
    nivel a dos tercios de su intensidad y sin borde. El texto conserva su color pleno, así que el contraste no baja. Todo pasa AA (≥ 4,5:1) en claro y
-   oscuro, también sobre la textura (peor caso 4,9:1), y el texto dice siempre la asignatura y el nivel: el color no es la única pista. */
+   oscuro, también sobre la textura (peor caso 4,9:1), y el texto dice siempre la asignatura y el nivel: el color no es la única pista.
+   Ronda 6 (aún más tenues): punto al 50 %, nivel en gris (--n-txt, entre --muted y la tinta) sobre una escala de la mitad de intensidad. Sigue sobre 4,5:1: peor caso 5,0:1 en claro y 4,8:1 en oscuro, sobre el píxel más oscuro del grano.
+   Niveles de media en romano (I° a IV° medio) y la asignatura con su nombre completo; en el índice la etiqueta puede partirse en dos líneas. */
 .etiquetas{display:flex;flex-wrap:wrap;gap:.25rem .55rem;margin-top:.4rem}
 .et{display:inline-flex;align-items:center;gap:.4em;font-family:var(--mono);font-size:.68rem;line-height:1.2;padding:.08rem .35rem;border-radius:2px;white-space:nowrap}
 .asig{color:var(--c);padding-left:0}
-.asig::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--c);opacity:.75}
+.asig::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--c);opacity:.5}
 .a-qui{--c:var(--a-qui)}.a-bio{--c:var(--a-bio)}.a-fis{--c:var(--a-fis)}.a-tie{--c:var(--a-tie)}.a-ciu{--c:var(--a-ciu)}.a-his{--c:var(--a-his)}.a-cie{--c:var(--a-cie)}
-.nivel{color:var(--ink);background:var(--n)}
+.nivel{color:var(--n-txt);background:var(--n)}
 .n1{--n:var(--n1)}.n2{--n:var(--n2)}.n3{--n:var(--n3)}.n4{--n:var(--n4)}.n5{--n:var(--n5)}.n6{--n:var(--n6)}
 .nm{--n:transparent;outline:1px dashed var(--rule-strong);outline-offset:-1px}   /* enseñanza media completa: sin un paso de la escala */
 
@@ -142,6 +144,13 @@ h1{font-size:clamp(2.3rem,2.5vw + 1rem,3.6rem);line-height:.98;letter-spacing:-.
 .filtro button{font:inherit;font-weight:500;min-height:44px;padding:.7rem 1.15rem;border:1px solid var(--ink);border-radius:2px;background:none;color:var(--ink);cursor:pointer;line-height:1.2}
 .filtro button:hover{text-decoration:underline;text-decoration-thickness:1px}
 .filtro button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filtro-rot{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:1.25rem}
+.filtro-rot[hidden]{display:none}
+.filtro-rot+.filtro{margin-top:.45rem}
+.filtro .asig-b{display:inline-flex;align-items:center;gap:.5em}
+.filtro .asig-b::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--c)}
+.filtro .asig-b[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--bg)}
+.filtro .asig-b[aria-pressed="true"]::before{background:var(--bg)}
 .filtro-nota{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:.6rem;min-height:1.2em}
 .temas{margin-top:clamp(1.25rem,3vw,2rem)}
 .temas li{border-top:1px solid var(--rule)}
@@ -149,13 +158,14 @@ h1{font-size:clamp(2.3rem,2.5vw + 1rem,3.6rem);line-height:.98;letter-spacing:-.
 .temas li[hidden],.tema[hidden],.herr[hidden]{display:none}
 .temas a{display:grid;grid-template-columns:9.5rem 1fr;align-items:baseline;gap:.2rem 1.5rem;padding-block:1rem;color:inherit;text-decoration:none;min-height:44px}
 .temas .etiquetas{grid-row:span 2;flex-direction:column;align-items:flex-start;margin:0}
+.temas .et{white-space:normal}
 .temas .tit{font-family:var(--display);font-weight:500;font-size:clamp(1.05rem,.5vw + .95rem,1.2rem);line-height:1.2;letter-spacing:-.01em}
 .temas .tit::after{content:"\00a0\00a0→";content:"\00a0\00a0→" / "";position:relative;left:0;color:var(--muted);font-weight:400;transition:left .2s ease,color .2s ease}
 .temas a:hover .tit::after,.temas a:focus-visible .tit::after{left:4px;color:var(--accent-ink)}
 .temas .que{grid-column:2;font-size:.92rem;line-height:1.45;color:var(--muted)}
 .temas a:hover .tit,.temas a:focus-visible .tit{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:var(--accent)}
 @media (max-width:480px){.temas a{grid-template-columns:1fr}.temas .etiquetas{grid-row:auto;flex-direction:row}.temas .que{grid-column:1}}
-.tema .problema + .herr{margin-top:1rem}
+.tema .dos>div>.herr:first-child{margin-top:0;padding-top:0}
 
 /* ---- herramientas: el patrón «Para / Entrena» del sitio ---- */
 .herr{position:relative;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1rem clamp(1.25rem,3vw,2rem);margin-top:1.25rem;padding-top:1.25rem}
@@ -218,8 +228,8 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
       <a href="https://bengrez.github.io/#ingenieria">Data science</a>
       <a href="https://bengrez.github.io/#investigacion">Ecología</a>
       <a href="https://bengrez.github.io/#educacion">Docencia</a>
-      <a class="ext" href="https://bengrez.github.io/agentes/">Agentes de IA</a>
-      <a class="ext" href="./" aria-current="page">Herramientas de aula</a>
+      <a class="ext" href="https://bengrez.github.io/dossier/agentes/">Agentes de IA</a>
+      <a class="ext" href="./" aria-current="page">Aula Recursos</a>
       <a class="fijo" href="https://bengrez.github.io/#contacto">Contacto</a>
     </nav>
     <button type="button" class="pausa" id="pausa" aria-label="Pausar animación" aria-pressed="false" hidden><i aria-hidden="true"></i></button>
@@ -230,8 +240,8 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
 <main id="contenido">
 
 <div class="hero pagina">
-  <p class="lugar">Ciencias, de 7.º básico a 4.º medio</p>
-  <h1>Herramientas de aula</h1>
+  <p class="lugar">Ciencias, de 7.º básico a IV° medio</p>
+  <h1>Aula Recursos</h1>
   <p class="lede">Herramientas web para explorar, practicar y recoger evidencia formativa en clases de ciencias. Se abren en el navegador, sin instalar nada, y están pensadas para el celular. Cada ficha dice qué guarda y dónde.</p>
   <p class="red-nota">El fondo es una red de conceptos de ciencias. Crece por el costado y se desvanece lo que no se repasa. Al pasar el cursor o el dedo por una herramienta, se iluminan sus conceptos.</p>
 </div>
@@ -243,19 +253,24 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
     </header>
     <div>
       <p class="problema">Los recursos están agrupados por tema, de séptimo básico a cuarto medio.</p>
-      <div class="filtro" id="filtro" role="group" aria-label="Mostrar según cómo se usa" hidden>
+      <p class="filtro-rot" id="rot-uso" hidden>Cómo se usa</p>
+      <div class="filtro" id="filtro" role="group" aria-labelledby="rot-uso" hidden>
         <button type="button" data-f="todo" aria-pressed="true">Todo</button>
         <button type="button" data-f="est" aria-pressed="false">Para cada estudiante</button>
         <button type="button" data-f="pro" aria-pressed="false">Para proyectar</button>
+      </div>
+      <p class="filtro-rot" id="rot-asig" hidden>Asignatura</p>
+      <div class="filtro" id="filtro-asig" role="group" aria-labelledby="rot-asig" hidden>
+        <button type="button" data-a="todo" aria-pressed="true">Todas</button>
       </div>
       <p class="filtro-nota" id="filtro-nota" aria-live="polite"></p>
       <ul class="lista temas">
         <li data-tema="cambios"><a href="#t-cambios"><span class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n1">7.º básico</span></span><span class="tit">Cambios físicos y químicos</span><span class="que">Cambios físicos y químicos, Repaso de cambios químicos</span></a></li>
         <li data-tema="tabla"><a href="#t-tabla"><span class="etiquetas"><span class="et asig a-qui">Química</span> <span class="et nivel n2">8.º básico</span></span><span class="tit">Tabla periódica y bioelementos</span><span class="que">Tabla periódica reactiva, Bioelementos, El Caso del Silicio, Repaso de bioelementos</span></a></li>
         <li data-tema="celula"><a href="#t-celula"><span class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n2">8.º básico</span></span><span class="tit">La célula</span><span class="que">Una ciudad microscópica, Difusión y osmosis</span></a></li>
-        <li data-tema="ecosistemas"><a href="#t-ecosistemas"><span class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">1.º medio</span></span><span class="tit">Ecosistemas y energía</span><span class="que">El cerro vivo, ¿Quién se come a quién?, ¿Cuánto mar necesita una orca?</span></a></li>
-        <li data-tema="salud"><a href="#t-salud"><span class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n5">3.º medio</span></span><span class="tit">Salud y bienestar</span><span class="que">Autodiagnóstico de Bienestar y Salud, Sustancias y sinapsis</span></a></li>
-        <li data-tema="pandemia"><a href="#t-pandemia"><span class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n6">4.º medio</span></span><span class="tit">Pandemia y vacunas</span><span class="que">Vacunas e inmunidad de rebaño, Mapa de la pandemia, Dos países frente al COVID-19</span></a></li>
+        <li data-tema="ecosistemas"><a href="#t-ecosistemas"><span class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">I° medio</span></span><span class="tit">Ecosistemas y energía</span><span class="que">El cerro vivo, ¿Quién se come a quién?, ¿Cuánto mar necesita una orca?</span></a></li>
+        <li data-tema="salud"><a href="#t-salud"><span class="etiquetas"><span class="et asig a-ciu">Ciencias para la Ciudadanía</span> <span class="et nivel n5">III° medio</span></span><span class="tit">Salud y bienestar</span><span class="que">Sustancias y sinapsis</span></a></li>
+        <li data-tema="pandemia"><a href="#t-pandemia"><span class="etiquetas"><span class="et asig a-ciu">Ciencias para la Ciudadanía</span> <span class="et nivel n6">IV° medio</span></span><span class="tit">Pandemia y vacunas</span><span class="que">Vacunas e inmunidad de rebaño, Mapa de la pandemia, Dos países frente al COVID-19</span></a></li>
         <li data-tema="paes"><a href="#t-paes"><span class="etiquetas"><span class="et asig a-cie">Ciencias</span> <span class="et nivel nm">Enseñanza media</span></span><span class="tit">Preparación PAES</span><span class="que">Atlas, diagnóstico PAES Ciencias</span></a></li>
         <li data-tema="ingles"><a href="#t-ingles"><span class="etiquetas"><span class="et nivel n2">Year 8</span> <span class="kicker">aparte, en inglés</span></span><span class="tit">Year 8 Science y History</span><span class="que">Energy: types, transformations and efficiency, Atoms and the periodic table, The rock cycle, The Black Death: a historian’s skills lab</span></a></li>
       </ul>
@@ -270,7 +285,6 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
       <p class="riel-meta donde">7.º básico</p>
     </header>
     <div>
-      <p class="problema">¿Cuándo una sustancia se transforma en otra y cuándo sólo cambia de forma?</p>
       <article class="herr" data-tipo="pro" data-herr="cq">
         <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
         <div>
@@ -320,7 +334,6 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
       <p class="riel-meta donde">8.º básico</p>
     </header>
     <div>
-      <p class="problema">¿Qué dice la posición de un elemento en la tabla, y por qué la vida eligió el carbono?</p>
       <article class="herr" data-tipo="est" data-herr="tp">
         <div class="herr-medio"><img src="img/tabla-periodica.webp" width="1200" height="1000" alt="" loading="lazy" decoding="async"></div>
         <div>
@@ -408,7 +421,6 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
       <p class="riel-meta donde">8.º básico</p>
     </header>
     <div>
-      <p class="problema">¿Cómo está organizada una célula y qué entra y sale por su membrana?</p>
       <article class="herr" data-tipo="pro" data-herr="co">
         <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>13 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
         <div>
@@ -455,16 +467,15 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
   <div class="pagina dos">
     <header class="riel">
       <div class="riel-top"><p class="kicker">Biología</p><h2 id="h-ecosistemas">Ecosistemas y energía</h2></div>
-      <p class="riel-meta donde">1.º medio</p>
+      <p class="riel-meta donde">I° medio</p>
     </header>
     <div>
-      <p class="problema">¿Quién se come a quién, y cuánta energía llega a cada eslabón?</p>
       <article class="herr" data-tipo="est" data-herr="cv">
         <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>Celular</b><span>una escena, cuatro lentes</span></div></div>
         <div>
           <h3><a href="cerro-vivo/">El cerro vivo</a></h3>
           <p class="sub">Simulación de ecología · recurso para resolver la guía</p>
-          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">1.º medio</span></p>
+          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">I° medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -483,7 +494,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="tramas-troficas-presentacion/">¿Quién se come a quién?</a></h3>
           <p class="sub">Cadenas y tramas tróficas</p>
-          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">1.º medio</span></p>
+          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">I° medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -502,7 +513,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="piramides-troficas-presentacion/">¿Cuánto mar necesita una orca?</a></h3>
           <p class="sub">Pirámides tróficas</p>
-          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">1.º medio</span></p>
+          <p class="etiquetas"><span class="et asig a-bio">Biología</span> <span class="et nivel n3">I° medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -524,34 +535,15 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
   <div class="pagina dos">
     <header class="riel">
       <div class="riel-top"><p class="kicker">Ciencias para la Ciudadanía</p><h2 id="h-salud">Salud y bienestar</h2></div>
-      <p class="riel-meta donde">3.º medio</p>
+      <p class="riel-meta donde">III° medio</p>
     </header>
     <div>
-      <p class="problema">¿Qué factores pesan en la salud propia, y qué hace una sustancia en el cerebro?</p>
-      <article class="herr" data-tipo="est" data-herr="ad">
-        <div class="herr-medio"><img src="img/autodiagnostico.webp" width="1400" height="386" alt="" loading="lazy" decoding="async"></div>
-        <div>
-          <h3><a href="autodiagnostico-bienestar-salud/">Autodiagnóstico de Bienestar y Salud</a></h3>
-          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n5">3.º medio</span></p>
-          <p class="estado e-uso">en uso en clases</p>
-          <dl class="campos">
-            <dt>Para</dt>
-            <dd>Ciencias para la Ciudadanía, tercero medio, unidad 4.</dd>
-            <dt>Entrena</dt>
-            <dd>Factores biológicos, ambientales y sociales de la salud (alimentación, estrés y sueño, consumo, actividad física, entorno); elegir uno para investigar en grupo.</dd>
-            <dt>Resultado</dt>
-            <dd>Veinticuatro preguntas en seis bloques, semáforo por bloque y global. Guía para reflexionar, no diagnóstico.</dd>
-            <dt>Datos</dt>
-            <dd>Cálculo en el dispositivo; no guarda ni envía respuestas.</dd>
-          </dl>
-        </div>
-      </article>
       <article class="herr" data-tipo="pro">
         <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>12 láminas</b><span>presentación de la clase, 90 minutos</span></div></div>
         <div>
           <h3><a href="sustancias-sinapsis-presentacion/">Sustancias y sinapsis</a></h3>
           <p class="sub">Presentación de la sesión 1</p>
-          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n5">3.º medio</span></p>
+          <p class="etiquetas"><span class="et asig a-ciu">Ciencias para la Ciudadanía</span> <span class="et nivel n5">III° medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -573,15 +565,14 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
   <div class="pagina dos">
     <header class="riel">
       <div class="riel-top"><p class="kicker">Ciencias para la Ciudadanía</p><h2 id="h-pandemia">Pandemia y vacunas</h2></div>
-      <p class="riel-meta donde">4.º medio</p>
+      <p class="riel-meta donde">IV° medio</p>
     </header>
     <div>
-      <p class="problema">¿Cómo se frena un contagio, y qué dicen los datos reales de la pandemia?</p>
       <article class="herr" data-tipo="est" data-herr="va">
         <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>1 − 1/R₀</b><span>umbral de inmunidad de rebaño</span></div></div>
         <div>
           <h3><a href="vacunas-rebano/">Vacunas e inmunidad de rebaño</a></h3>
-          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n6">4.º medio</span></p>
+          <p class="etiquetas"><span class="et asig a-ciu">Ciencias para la Ciudadanía</span> <span class="et nivel n6">IV° medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -600,7 +591,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="covid-mapa/">Mapa de la pandemia</a></h3>
           <p class="sub">Compara dos países</p>
-          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n6">4.º medio</span></p>
+          <p class="etiquetas"><span class="et asig a-ciu">Ciencias para la Ciudadanía</span> <span class="et nivel n6">IV° medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -619,7 +610,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
         <div>
           <h3><a href="clase-covid-presentacion/">Dos países frente al COVID-19</a></h3>
           <p class="sub">Presentación de la clase</p>
-          <p class="etiquetas"><span class="et asig a-ciu">Cs. para la Ciudadanía</span> <span class="et nivel n6">4.º medio</span></p>
+          <p class="etiquetas"><span class="et asig a-ciu">Ciencias para la Ciudadanía</span> <span class="et nivel n6">IV° medio</span></p>
           <p class="estado e-nuevo">recién publicada</p>
           <dl class="campos">
             <dt>Para</dt>
@@ -644,7 +635,6 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
       <p class="riel-meta donde">Enseñanza media</p>
     </header>
     <div>
-      <p class="problema">Un mapa de lo que ya se domina y de lo que falta, sin nota.</p>
       <article class="herr" data-tipo="est" data-herr="paes">
         <div class="herr-medio"><div class="tipo" aria-hidden="true"><b>Atlas</b><span>mapa de aprendizaje, sin nota</span></div></div>
         <div>
@@ -765,7 +755,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
 
 </main>
 
-<footer><div class="pagina">Herramientas de aula. Sin cookies ni cuentas; cada ficha dice qué guarda la herramienta y dónde.</div></footer>
+<footer><div class="pagina">Aula Recursos. Sin cookies ni cuentas; cada ficha dice qué guarda la herramienta y dónde.</div></footer>
 
 <script>
 /* Tema claro u oscuro: parte del sistema; el botón lo cambia y lo recuerda en este navegador (la misma clave «tema» del sitio). */
@@ -783,26 +773,41 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
 </script>
 
 <script>
-/* Filtro por forma de uso: «para cada estudiante» (data-tipo="est": se abre en el celular o el computador) o «para proyectar» (data-tipo="pro").
-   Sin JS no aparece y se ve todo. Un tema sin fichas visibles se oculta, también en el índice. ES5. */
+/* Dos filtros que se combinan: forma de uso («para cada estudiante», data-tipo="est": se abre en el celular o el computador; «para proyectar»,
+   data-tipo="pro") y asignatura (la clase a-… de la etiqueta de cada ficha; los botones se arman con las asignaturas que hay, en su orden, con su color).
+   Sin JS no aparecen y se ve todo. Un tema sin fichas visibles se oculta, también en el índice. ES5. */
 (function(){
-  var g=document.getElementById('filtro'), nota=document.getElementById('filtro-nota');
-  if(!g||!document.querySelectorAll) return;
-  var bs=[].slice.call(g.querySelectorAll('button')), secs=[].slice.call(document.querySelectorAll('section.tema'));
-  var TXT={est:' para cada estudiante, en su celular o computador.',pro:' para proyectar en la sala.'};
-  function aplicar(f){
+  var g=document.getElementById('filtro'), ga=document.getElementById('filtro-asig'), nota=document.getElementById('filtro-nota');
+  if(!g||!ga||!document.querySelectorAll) return;
+  var secs=[].slice.call(document.querySelectorAll('section.tema')), arts=[].slice.call(document.querySelectorAll('section.tema article.herr'));
+  var TXT={est:' para cada estudiante, en su celular o computador',pro:' para proyectar en la sala'};
+  var NOM={}, orden=[];
+  function asigDe(a){ var e=a.querySelector('.etiquetas .asig'); if(!e) return null; var m=/(?:^|\s)(a-[a-z]+)(?:\s|$)/.exec(e.className); if(!m) return null;
+    if(!NOM[m[1]]){ NOM[m[1]]=e.textContent; orden.push(m[1]); } return m[1]; }
+  arts.forEach(function(a){ a.setAttribute('data-asig', asigDe(a)||''); });
+  orden.forEach(function(k){
+    var b=document.createElement('button'); b.type='button'; b.className='asig-b '+k; b.setAttribute('data-a',k); b.setAttribute('aria-pressed','false');
+    b.appendChild(document.createTextNode(NOM[k])); ga.appendChild(b);
+  });
+  var bs=[].slice.call(g.querySelectorAll('button')), bas=[].slice.call(ga.querySelectorAll('button'));
+  var f='todo', asg='todo';
+  function aplicar(){
     var total=0;
     secs.forEach(function(sec){
       var n=0;
-      [].slice.call(sec.querySelectorAll('article.herr')).forEach(function(a){ var ok=(f==='todo'||a.getAttribute('data-tipo')===f); a.hidden=!ok; if(ok) n++; });
+      [].slice.call(sec.querySelectorAll('article.herr')).forEach(function(a){
+        var ok=(f==='todo'||a.getAttribute('data-tipo')===f)&&(asg==='todo'||a.getAttribute('data-asig')===asg); a.hidden=!ok; if(ok) n++; });
       sec.hidden=(n===0); total+=n;
       var li=document.querySelector('.temas li[data-tema="'+sec.getAttribute('data-tema')+'"]'); if(li) li.hidden=(n===0);
     });
     bs.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f')===f ? 'true' : 'false'); });
-    nota.textContent = (f==='todo') ? '' : (total===1 ? 'Un recurso' : total+' recursos')+TXT[f];
+    bas.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-a')===asg ? 'true' : 'false'); });
+    if(f==='todo'&&asg==='todo'){ nota.textContent=''; return; }
+    nota.textContent=(total===0 ? 'Ningún recurso' : total===1 ? 'Un recurso' : total+' recursos')+(f==='todo'?'':TXT[f])+(asg==='todo'?'':(f==='todo'?' de ':', de ')+NOM[asg])+'.';
   }
-  bs.forEach(function(b){ b.addEventListener('click',function(){ aplicar(b.getAttribute('data-f')); }); });
-  g.hidden=false;
+  bs.forEach(function(b){ b.addEventListener('click',function(){ f=b.getAttribute('data-f'); aplicar(); }); });
+  bas.forEach(function(b){ b.addEventListener('click',function(){ asg=b.getAttribute('data-a'); aplicar(); }); });
+  g.hidden=false; ga.hidden=false; document.getElementById('rot-uso').hidden=false; document.getElementById('rot-asig').hidden=false;
 })();
 </script>
 
