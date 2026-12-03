@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23FFFFFF'/%3E%3Cpath d='M8 22L16 9L24 22M8 22H24' fill='none' stroke='%231A1A1A' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='22' r='2.6' fill='%23900008'/%3E%3Ccircle cx='16' cy='9' r='2.6' fill='%231A1A1A'/%3E%3Ccircle cx='24' cy='22' r='2.6' fill='%231A1A1A'/%3E%3C/svg%3E">
 <link rel="preload" href="fuentes/sourceserif4-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/bricolage-600.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>(function(){var r=document.documentElement,mm=window.matchMedia,cx=navigator.connection;r.classList.add('js');if((mm&&mm('(prefers-reduced-motion: reduce)').matches)||(cx&&cx.saveData))r.classList.add('sin-mov');try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')r.setAttribute('data-theme',t);if(localStorage.getItem('pausa')==='1')r.setAttribute('data-pausa','')}catch(e){}})()</script>
 <style>
 /* Lenguaje visual: papel cálido y tinta casi negra, acento burdeos (coral en oscuro), Bricolage para los títulos,
    Source Serif para el texto, IBM Plex Mono para las notas. Las fuentes están guardadas aquí (fuentes/*.woff2, subconjunto latino,
@@ -34,7 +34,7 @@
   --body:"Source Serif 4","Source Serif Respaldo",Georgia,"Times New Roman",serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
   --page:72rem; --sesgo:.75; --gutter:clamp(1rem,4vw,2.5rem); --bar:3.25rem;
-  --riel:clamp(7rem,29vw,11.5rem);   /* ancho mínimo del margen izquierdo, donde crece la red: en pantallas angostas la columna de texto se corre lo necesario para que el margen no baje de esto */
+  --riel:8.5rem;   /* piso del margen izquierdo donde crece la red (sólo desde 960 px): desde 1248 px el margen propio de la página ya lo da y las medidas son las del sitio; entre 960 y 1247 px la columna se corre lo necesario */
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -48,9 +48,11 @@
   --accent:#FF8F74; --accent-ink:#FFA893; --velo:rgba(19,18,17,.8); --e-uso:#7FB394; --e-dev:#8F8B83; --tex:url(img/textura-oscuro.png); --tex-tono:rgba(236,233,226,.03); --a-qui:#DD9C92; --a-bio:#93C8A5; --a-fis:#94B5DB; --a-tie:#CDB98A; --a-ciu:#BCA6DE; --a-his:#BCAF9F; --a-cie:#ECE9E2; --n1:#201F1E; --n2:#292826; --n3:#31302E; --n4:#3A3937; --n5:#43413F; --n6:#4B4A47; --tq:#DD9C92; --tb:#93C8A5; --tf:#94B5DB; --tt:#CDB98A; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:calc(var(--bar) + 1rem);overflow-anchor:none}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 1rem);overflow-anchor:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-.pagina{max-width:var(--page);margin-left:max(0px,calc((100% - var(--page))*var(--sesgo)));margin-right:auto;padding-right:var(--gutter);padding-left:max(var(--gutter),calc(var(--riel) - max(0px,calc((100% - var(--page))*var(--sesgo)))))}
+.pagina{max-width:var(--page);margin-left:max(0px,calc((100% - var(--page))*var(--sesgo)));margin-right:auto;padding-inline:var(--gutter)}
+@media (min-width:960px){.pagina{padding-left:max(var(--gutter),calc(var(--riel) - max(0px,calc((100% - var(--page))*var(--sesgo)))))}}
 a{color:var(--accent-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
@@ -62,54 +64,58 @@ ul,ol{padding:0;list-style:none}
 p+p{margin-top:1em}
 img{max-width:100%;height:auto}
 
-/* ---- barra ---- */
+/* ---- barra: la misma del sitio (estructura, medidas, botón de tema y pausa). Aquí .tema también nombra la sección de un tema: las reglas del botón van con .barra delante ---- */
 .barra{position:sticky;top:0;z-index:10}
 .barra-in{background:var(--bg);background-clip:content-box;display:flex;align-items:center;gap:1.25rem;min-height:var(--bar);font-family:var(--display);font-size:.95rem}
 .marca{font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto;padding-block:.6rem}
-.nw{white-space:nowrap}
-.marca:hover{text-decoration:underline;text-decoration-thickness:1px}
 .indice{display:flex;gap:1.15rem}
 .indice a{color:var(--ink);text-decoration:none;padding-block:.75rem;white-space:nowrap}
-.indice a:hover{text-decoration:underline;text-decoration-thickness:1px}
-.barra-in button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:.75rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.barra-in button:hover{text-decoration-thickness:2px}
-.barra-in .tema{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;margin-right:-.6rem;padding:0;text-decoration:none}
-.tema i{width:1.05rem;height:1.05rem;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
-button[hidden]{display:none}
-#pausa{white-space:nowrap}
-@media (max-width:639px){.barra-in{gap:.75rem;font-size:.88rem}#pausa .x{display:none}}
+.indice a:hover,.marca:hover{text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:899px){.indice a:not(.fijo){display:none}}
+@media (max-width:1139px){.indice a.ext{display:none}}
+.barra .tema{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;margin-right:-.6rem;padding:0;border:0;background:none;color:inherit;cursor:pointer;flex-shrink:0}
+.barra .tema i{width:1.05rem;height:1.05rem;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.pausa{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;margin-right:-1.25rem;padding:0;border:0;background:none;color:inherit;cursor:pointer;flex-shrink:0}
+.pausa i{width:.8rem;height:.95rem;border-inline:.24rem solid var(--ink)}
+.pausa[aria-pressed="true"] i{width:0;height:0;border-block:.5rem solid transparent;border-inline:.85rem solid var(--ink);border-inline-end:0;margin-left:.2rem}
+.barra .tema[hidden],.pausa[hidden]{display:none}
+.js .barra .tema[hidden],.js:not(.sin-mov) .pausa[hidden]{display:inline-grid;visibility:hidden}
+@media (max-width:419px){.marca{white-space:nowrap;font-size:.84rem}.barra-in{gap:.6rem;padding-inline:1rem}.pausa,.barra .tema{width:2.125rem;height:2.125rem}.pausa{margin-right:-.6rem}.barra .tema{margin-right:-.45rem}}
+@media (max-width:359px){.marca{font-size:.8rem}.barra-in{gap:.5rem}.pausa{margin-right:-.5rem}}
+@media (max-width:959px){#pausa{display:none}}   /* bajo 960 px la red no se dibuja (no cabe en el margen): no hay nada que pausar */
 
 /* ---- portada ---- */
 .hero{padding-block:clamp(2.25rem,6vw,4.5rem) clamp(1.5rem,4vw,2.5rem)}
 .kicker,.lugar{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
-.lugar{margin:0}
-h1{font-size:clamp(2.5rem,5.4vw + 1rem,5.2rem);line-height:.98;letter-spacing:-.035em;max-width:11em;margin-top:.9rem}
+h1{font-size:clamp(2.3rem,2.5vw + 1rem,3.6rem);line-height:.98;letter-spacing:-.035em;max-width:14em;margin-top:.9rem}
 .lede{font-size:clamp(1.12rem,.5vw + 1rem,1.32rem);line-height:1.5;max-width:35em;margin-top:clamp(1.25rem,3vw,2rem)}
 .red-nota{font-family:var(--mono);font-size:.78rem;line-height:1.6;color:var(--muted);max-width:44rem;margin-top:clamp(1.25rem,3vw,2rem)}
+@media (max-width:959px){.red-nota{display:none}}
 
-/* ---- secciones: la misma estructura que la página principal (riel con rótulo y título a la izquierda, texto a la derecha con una línea fina encima;
-   en el celular el título queda fijo bajo la barra) ---- */
+/* ---- secciones: las mismas reglas del sitio (riel con rótulo y título a la izquierda, texto a la derecha con una línea fina encima, mitad y mitad;
+   en el celular, una línea fina entre secciones y el título fijo bajo la barra) ---- */
 .seccion{padding-block:clamp(2.25rem,5.5vw,4rem)}
 .dos{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem 0}
 .riel h2{font-size:clamp(1.5rem,1.2vw + 1.15rem,2rem);margin-block:.45rem .9rem}
 .riel .donde{font-family:var(--display);font-size:.92rem;color:var(--muted);margin-top:.6rem}
 .problema{font-family:var(--display);font-size:clamp(1.2rem,.9vw + 1rem,1.6rem);font-weight:500;line-height:1.25;letter-spacing:-.01em;max-width:28em;text-wrap:balance}
-.intro{max-width:38em}
+.intro{max-width:36em}
 @media (min-width:960px){
-  .dos{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(2rem,4vw,3.5rem)}
+  .dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem)}
   .dos>div:not(.riel){border-top:1px solid var(--rule-strong);padding-top:1.15rem}
   .riel{position:sticky;top:calc(var(--bar) + 1.5rem);align-self:start}
 }
 @media (max-width:959px){
   .seccion{padding-top:0}
-  .seccion::before{content:"";display:block;height:1px;background:var(--rule-strong);margin-left:max(var(--gutter),calc(var(--riel) - max(0px,calc((100% - var(--page))*var(--sesgo)))));margin-right:var(--gutter)}
+  .seccion::before{content:"";display:block;height:1px;background:var(--rule-strong);margin-inline:var(--gutter)}
   .riel{display:contents}
-  .riel-top{position:sticky;top:var(--bar);z-index:5;background:var(--bg);margin-right:calc(-1*var(--gutter));padding:.6rem var(--gutter) .65rem 0}
+  .riel-top{position:sticky;top:var(--bar);z-index:5;background:var(--bg);margin-inline:calc(-1*var(--gutter));padding:.6rem var(--gutter) .65rem}
   .riel-top .kicker{display:none}
   .riel h2{font-size:1.05rem;line-height:1.25;margin:0;letter-spacing:-.01em}
+  .riel-meta{display:flex;flex-wrap:wrap;gap:.2rem 1.25rem;align-items:baseline;margin-top:.5rem}
   .riel .donde{margin-top:0}
 }
-.estado{font-family:var(--mono);font-size:.8rem;line-height:1.4;color:var(--ink);display:block;margin-top:.45rem}
+.estado{font-family:var(--mono);font-size:.8rem;line-height:1.4;color:var(--ink);display:block;margin-top:.4rem}
 .estado::before{content:"";display:inline-block;width:.66em;height:.66em;margin-right:.5em;border-radius:50%;border:1.5px solid var(--accent)}
 .e-uso::before{background:var(--e-uso);border-color:var(--e-uso)}
 .e-nuevo::before{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
@@ -118,7 +124,7 @@ h1{font-size:clamp(2.5rem,5.4vw + 1rem,5.2rem);line-height:.98;letter-spacing:-.
 /* ---- etiquetas de asignatura y nivel (ronda 3, 2026-12-03) ----
    Asignatura: un color fijo (texto, borde y punto); son los tonos de disciplina de la red (química, biología, física, Tierra) más Ciudadanía e
    Historia. Nivel: una escala sobria de papel a tinta, de 7.º básico (n1) a 4.º medio (n6), con texto en tinta.
-   Ronda 4 (Benjamin: le quitaban protagonismo a la red del fondo): más chicas, la asignatura sin contorno (punto al 75 % y texto), el relleno del
+   Ronda 4 (para no quitarle protagonismo a la red del fondo): más chicas, la asignatura sin contorno (punto al 75 % y texto), el relleno del
    nivel a dos tercios de su intensidad y sin borde. El texto conserva su color pleno, así que el contraste no baja. Todo pasa AA (≥ 4,5:1) en claro y
    oscuro, también sobre la textura (peor caso 4,9:1), y el texto dice siempre la asignatura y el nivel: el color no es la única pista. */
 .etiquetas{display:flex;flex-wrap:wrap;gap:.25rem .55rem;margin-top:.4rem}
@@ -129,34 +135,38 @@ h1{font-size:clamp(2.5rem,5.4vw + 1rem,5.2rem);line-height:.98;letter-spacing:-.
 .nivel{color:var(--ink);background:var(--n)}
 .n1{--n:var(--n1)}.n2{--n:var(--n2)}.n3{--n:var(--n3)}.n4{--n:var(--n4)}.n5{--n:var(--n5)}.n6{--n:var(--n6)}
 .nm{--n:transparent;outline:1px dashed var(--rule-strong);outline-offset:-1px}   /* enseñanza media completa: sin un paso de la escala */
-.temas .etiquetas{margin-top:0;margin-bottom:.2rem}
 
 /* ---- índice por tema y filtro por forma de uso ---- */
 .filtro{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem;font-family:var(--display);font-size:.95rem}
 .filtro[hidden]{display:none}
-.filtro button{font:inherit;min-height:44px;padding:.55rem 1rem;border:1px solid var(--rule-strong);border-radius:2px;background:none;color:var(--ink);cursor:pointer;line-height:1.2}
-.filtro button:hover{border-color:var(--ink)}
+.filtro button{font:inherit;font-weight:500;min-height:44px;padding:.7rem 1.15rem;border:1px solid var(--ink);border-radius:2px;background:none;color:var(--ink);cursor:pointer;line-height:1.2}
+.filtro button:hover{text-decoration:underline;text-decoration-thickness:1px}
 .filtro button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .filtro-nota{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:.6rem;min-height:1.2em}
-.temas{margin-top:1rem}
+.temas{margin-top:clamp(1.25rem,3vw,2rem)}
 .temas li{border-top:1px solid var(--rule)}
 .temas li:last-child{border-bottom:1px solid var(--rule)}
 .temas li[hidden],.tema[hidden],.herr[hidden]{display:none}
-.temas a{display:grid;gap:.15rem;padding-block:.85rem;color:inherit;text-decoration:none;min-height:44px}
-.temas .tit{font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,.6vw + 1rem,1.3rem);line-height:1.2;letter-spacing:-.01em}
-.temas .que{font-size:.92rem;line-height:1.45;color:var(--muted)}
+.temas a{display:grid;grid-template-columns:9.5rem 1fr;align-items:baseline;gap:.2rem 1.5rem;padding-block:1rem;color:inherit;text-decoration:none;min-height:44px}
+.temas .etiquetas{grid-row:span 2;flex-direction:column;align-items:flex-start;margin:0}
+.temas .tit{font-family:var(--display);font-weight:500;font-size:clamp(1.05rem,.5vw + .95rem,1.2rem);line-height:1.2;letter-spacing:-.01em}
+.temas .tit::after{content:"\00a0\00a0→";content:"\00a0\00a0→" / "";position:relative;left:0;color:var(--muted);font-weight:400;transition:left .2s ease,color .2s ease}
+.temas a:hover .tit::after,.temas a:focus-visible .tit::after{left:4px;color:var(--accent-ink)}
+.temas .que{grid-column:2;font-size:.92rem;line-height:1.45;color:var(--muted)}
 .temas a:hover .tit,.temas a:focus-visible .tit{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:var(--accent)}
+@media (max-width:480px){.temas a{grid-template-columns:1fr}.temas .etiquetas{grid-row:auto;flex-direction:row}.temas .que{grid-column:1}}
 .tema .problema + .herr{margin-top:1rem}
 
 /* ---- herramientas: el patrón «Para / Entrena» del sitio ---- */
-.herr{position:relative;display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:1rem clamp(1.25rem,3vw,2rem);margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.herr{position:relative;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1rem clamp(1.25rem,3vw,2rem);margin-top:1.25rem;padding-top:1.25rem}
 .herr-medio{align-self:start}
-.herr img,.tipo{display:block;width:100%;border:1px solid var(--rule)}
-.tipo{aspect-ratio:3/2;background:var(--surface);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;padding:.75rem;text-align:center}
+.herr img{display:block;width:100%;border:1px solid var(--rule)}
+.tipo{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;aspect-ratio:3/2;padding:.75rem;text-align:center;background:var(--surface);border:1px solid var(--rule)}
 .tipo b{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,1.2vw + 1.1rem,2rem);letter-spacing:-.02em;line-height:1.05;color:var(--ink)}
 .tipo span{font-family:var(--mono);font-size:.74rem;color:var(--muted);line-height:1.35}
 .herr:hover img,.herr:hover .tipo{border-color:var(--accent)}
-.herr h3{font-size:1.3rem;letter-spacing:-.01em;line-height:1.2}
+@media (min-width:960px){.herr{grid-template-columns:1fr}.herr-medio{max-width:15rem}}
+.herr h3{margin:0;font-family:var(--display);font-size:1.3rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}
 .herr h3 a{color:inherit;text-decoration-color:var(--accent)}
 .herr h3 a::after{content:"";position:absolute;inset:0}
 .herr h3 a:focus-visible{outline:0}
@@ -164,7 +174,7 @@ h1{font-size:clamp(2.5rem,5.4vw + 1rem,5.2rem);line-height:.98;letter-spacing:-.
 .sub{font-family:var(--display);color:var(--muted);margin-top:.15rem}
 .campos{display:grid;grid-template-columns:5.5rem 1fr;gap:.45rem 1rem;margin-top:.9rem;font-size:.98rem;line-height:1.45}
 .campos dt{font-family:var(--display);font-size:.9rem;color:var(--muted);padding-top:.08rem}
-@media (max-width:640px){.herr{grid-template-columns:1fr}.campos{grid-template-columns:1fr;gap:.1rem}.campos dd+dt{margin-top:.5rem}.herr-medio{max-width:15rem}}
+@media (max-width:640px){.herr{grid-template-columns:1fr}.campos{grid-template-columns:1fr;gap:.1rem}.campos dd+dt{margin-top:.5rem}}
 
 /* ---- la red: lista de conceptos (para quien no ve el fondo) ---- */
 details.mas{margin-top:1.25rem;font-size:.98rem}
@@ -173,15 +183,21 @@ details.mas summary{cursor:pointer;font-family:var(--display);padding-block:.5re
 .redlista ul{columns:18rem;column-gap:1.5rem;font-size:.92rem;line-height:1.5}
 .redlista li{break-inside:avoid;margin-bottom:.2rem}
 
-footer{border-top:1px solid var(--rule-strong);padding-block:1.5rem 2.5rem;font-family:var(--mono);font-size:.78rem;line-height:1.6;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-family:var(--mono);font-size:.78rem;line-height:1.6;color:var(--muted)}
 
 @media (max-width:639px){
   :root{--gutter:1.3rem}
-  body{line-height:1.7}
+  body{line-height:1.7;letter-spacing:.004em;word-spacing:.05em}
+  .riel-top{padding-block:.75rem .8rem}
+  .seccion{padding-bottom:3.5rem}
+  .problema{margin-top:.5rem;line-height:1.35}
+  .temas{margin-top:1.75rem}
+  .temas a{padding-block:1.25rem}
   .herr{margin-top:2rem;padding-top:1.75rem;gap:1.25rem}
   .campos{gap:.7rem 1rem;line-height:1.6}
 }
 @media print{canvas{display:none!important}}
+@media (max-width:959px){.red-fondo{display:none}}   /* la red vive en el margen izquierdo: bajo 960 px la columna usa el ancho del sitio y no queda margen */
 /* Textura pareja del fondo (2026-12-03): papel con grano, en toda la página.
    Tono de la tinta al 3 % y grano en una tesela de 128 px del dispositivo (alfa = v³·255·0,09).
    Estática: dos PNG de 9 KB (img/) generados una vez con semilla fija; sólo se descarga el del tema activo. Sin JS. Va sobre la red de conceptos y el texto, muy tenue. */
@@ -197,8 +213,10 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
 <header class="barra">
   <div class="pagina barra-in">
     <a class="marca" href="#contenido">Herramientas de aula</a>
-    <nav class="indice" aria-label="Secciones de la página"><a href="#temas">Temas</a></nav>
-    <button type="button" id="pausa" hidden aria-pressed="false" aria-label="Pausar fondo"><span class="v">Pausar</span><span class="x"> fondo</span></button>
+    <nav class="indice" aria-label="Secciones de la página">
+      <a class="fijo" href="#temas">Temas</a>
+    </nav>
+    <button type="button" class="pausa" id="pausa" aria-label="Pausar animación" aria-pressed="false" hidden><i aria-hidden="true"></i></button>
     <button type="button" class="tema" id="tema" hidden><i aria-hidden="true"></i></button>
   </div>
 </header>
@@ -808,7 +826,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
    Con prefers-reduced-motion: un estado final fijo y legible. Sin red ni servicios externos.
    Para pruebas: window.redConceptos = {estado(), avanzar(seg), apuntar(x, y), soltar(), costoMs(), cuadros(), llenar(luz), pausa(b), enfocar(id de herramienta o null)}. */
 (function () {
-  var reducir = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var reducir = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('sin-mov');   // como el sitio: también con ahorro de datos
   var raiz = document.documentElement;
 
   /* Qué herramienta trabaja qué concepto: datos/herramienta-conceptos.js (un solo archivo, explícito y revisable). Si no carga, la red funciona sin el resaltado. */
@@ -897,6 +915,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
   /* ---- estado ---- */
   var cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
+  cv.className = 'red-fondo';
   cv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none';
   document.body.insertBefore(cv, document.body.firstChild);
   var ctx = cv.getContext('2d');
@@ -940,6 +959,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
   /* ---- construcción: qué conceptos entran (tope según el dispositivo) y dónde nacen (la raíz crece en el margen) ---- */
   function construir() {
     W = window.innerWidth; H = window.innerHeight;
+    if (W < 960) return;   // bajo 960 px no hay margen para la red (el canvas está oculto y el reloj no dibuja); se arma al volver a 960 px o más
     movil = W < 640 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && W < 1024);
     dpr = Math.min(window.devicePixelRatio || 1, movil ? 1.25 : 1.5);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -1432,7 +1452,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
   var ult = 0, cerca_ = [];
   function cuadro(ahora) {
     requestAnimationFrame(cuadro);
-    if (document.hidden || pausado) { ult = 0; return; }
+    if (document.hidden || pausado || W < 960) { ult = 0; return; }   // bajo 960 px el canvas está oculto (CSS .red-fondo): no se gasta nada
     if (!ult) ult = ahora;
     var intervalo = (movil || bajo) ? 32 : 0;
     if (ahora - ult < intervalo) return;
@@ -1544,10 +1564,13 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
   if (reducir) {
     posicionar(0); dibujar(); return;
   }
-  if (bp) {
-    bp.hidden = false;
+  if (raiz.hasAttribute('data-pausa')) API.pausa(true);   // la pausa del sitio: la misma clave «pausa» y el mismo <html data-pausa>
+  if (bp && !raiz.classList.contains('sin-mov')) {
+    bp.setAttribute('aria-pressed', pausado ? 'true' : 'false'); bp.hidden = false;
     bp.addEventListener('click', function () {
-      API.pausa(!pausado); bp.setAttribute('aria-pressed', pausado ? 'true' : 'false'); bp.firstChild.textContent = pausado ? 'Reanudar' : 'Pausar'; bp.setAttribute('aria-label', pausado ? 'Reanudar fondo' : 'Pausar fondo');
+      API.pausa(!pausado); bp.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+      if (pausado) raiz.setAttribute('data-pausa', ''); else raiz.removeAttribute('data-pausa');
+      try { localStorage.setItem('pausa', pausado ? '1' : '0'); } catch (e) {}
     });
   }
   window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') apuntar(e.clientX, e.clientY); });

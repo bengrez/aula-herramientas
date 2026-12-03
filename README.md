@@ -105,6 +105,10 @@ título queda fijo bajo la barra.
   nivel con una escala sobria de papel a tinta (`.nivel .n1` 7.º básico … `.n6` 4.º medio; `.nm`, enseñanza media, borde punteado; Year 8 = `n2`).
   Contraste ≥ 4,5:1 en claro y oscuro, también sobre la textura; el texto dice siempre la asignatura y el nivel. Al agregar una ficha, agregar
   también su `<p class="etiquetas">` (después del subtítulo y antes del estado).
+- **Medidas y componentes** (2026-12-03): barra (marca, índice, pausa y tema), columna, márgenes, títulos, secciones (riel a la izquierda y texto a la
+  derecha, mitad y mitad), índice, fichas, botones y pie siguen un solo sistema de medidas; no cambiar uno sin revisar los demás. La red del fondo vive
+  en el margen izquierdo y sólo se dibuja desde 960 px (`--riel` es el piso de ese margen entre 960 y 1247 px); bajo 960 px la columna usa todo el
+  ancho, no hay red ni botón de pausa, y la lista de conceptos queda en la sección «La red de conceptos».
 - **Textura del fondo** (2026-12-03): papel con grano en toda la página, una capa fija `body::after` (tono de la tinta al 3 % y una tesela de
   grano de 128 px del dispositivo, `img/textura-claro.png` e `img/textura-oscuro.png`, 9 KB cada una; sólo se descarga la del tema activo).
   Sin JS, `pointer-events:none`, oculta al imprimir; no cambia el rendimiento al desplazar en el celular.
